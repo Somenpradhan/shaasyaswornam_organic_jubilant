@@ -10,7 +10,7 @@ const categories = [
 ]
 const aboutGroups = [
   ['Company', [['Company Overview', 'Our history, vision & scale.', '/company-overview'], ['Leadership Team', 'Meet the founding team.', '/leadership-team'], ['Mission & Vision', 'Our core purpose & goals.', '/mission-vision'], ['Services', 'Precision & sustainable agri.', '/services']]],
-  ['Impact', [['Expert Farmers', '1,200+ tribal & smallholders.', '/farmer-network'], ['Sustainability', '90% less water, soil-less.', '/sustainability'], ['Certifications', 'FSSAI, ISO, traceable, organic.', '/sustainability#certifications'], ['Awards & Recognition', 'Industry accolades & milestones.', '/awards-recognition']]],
+  ['Impact', [['Expert Farmers', '1,200+ tribal & smallholders.', '/farmer-network'], ['Sustainability', '90% less water, soil-less.', '/sustainability'], ['Certifications', 'FSSAI, ISO, traceable, organic.', '/sustainability'], ['Awards & Recognition', 'Industry accolades & milestones.', '/awards-recognition']]],
   ['Resources', [['News & Blog', 'Agricultural updates & stories.', '/blog'], ['Gallery', 'Greenhouses, drones & farms.', '/gallery'], ['Partnerships', 'B2B & enterprise integrations.', '/partnerships']]],
 ]
 const ecosystem = [['Agro Farming', 'Large-scale open-field contract farming & procurement.', '/tfarms-agro'], ['Herbal Extract', 'High-purity standardized curcumin & oleoresin extraction.', '/tfarms-herbal-extracts'], ['Spices', 'Industrial cleaning, sorting, and polishing of spices.', '/tfarms-spices'], ['Hydroponics', 'Precision controlled environment agriculture (CEA).', '/tfarms-hydroponics'], ['Technology', 'IoT irrigation controllers & crop analytics telemetry.', '/tfarms-technology']]
@@ -21,34 +21,242 @@ function Svg({ type, size = 18 }) {
   const paths = { down: <path d="m6 9 6 6 6-6" />, right: <path d="m9 5 7 7-7 7" />, arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>, moon: <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />, cart: <><circle cx="9" cy="20" r="1" /><circle cx="19" cy="20" r="1" /><path d="M2 3h2l2.4 11a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 7H5" /></>, menu: <path d="M4 6h16M4 12h16M4 18h16" />, close: <path d="M6 6l12 12M18 6 6 18" /> }
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type]}</svg>
 }
-const href = (path) => `${base}${path}`
 
-function LinkGrid({ title, items }) {
-  return <div className="tfnav-link-group"><span className="tfnav-group-title">{title}</span>{items.map(([name, desc, path]) => <a href={href(path)} key={name}><span className="tfnav-link-icon">↗</span><span><strong>{name}</strong><small>{desc}</small></span></a>)}</div>
+function LinkGrid({ title, items, onNavigate }) {
+  return (
+    <div className="tfnav-link-group">
+      <span className="tfnav-group-title">{title}</span>
+      {items.map(([name, desc, path]) => (
+        <a href={path} key={name} onClick={(e) => onNavigate(e, path)}>
+          <span className="tfnav-link-icon">↗</span>
+          <span><strong>{name}</strong><small>{desc}</small></span>
+        </a>
+      ))}
+    </div>
+  )
 }
 
-function ProductMenu({ selected, setSelected }) {
+function ProductMenu({ selected, setSelected, onNavigate }) {
   const current = categories.find((category) => category.id === selected) || categories[2]
   const strip = useRef(null)
-  return <div className="tfnav-products-menu"><div className="tfnav-category-column"><div className="tfnav-category-title"><span>B2B Offerings</span><h2>Product Categories</h2></div>{categories.map((category) => <button type="button" key={category.id} className={`tfnav-category ${category.id === current.id ? 'selected' : ''} ${category.id}`} onMouseEnter={() => setSelected(category.id)} onFocus={() => setSelected(category.id)} onClick={() => setSelected(category.id)}><img src={img(category.image)} alt="" /><span><strong>{category.name}</strong><small>{category.desc}</small></span><Svg type="right" /></button>)}<a className="tfnav-all-products" href={href('/products')}>♧ &nbsp; View all B2B products <Svg type="arrow" size={15} /></a></div><div className="tfnav-feature-column"><div className="tfnav-feature-banner" style={{ backgroundImage: `linear-gradient(90deg,rgba(250,251,251,.98),rgba(250,251,251,.88) 48%,rgba(250,251,251,.12)),url(${img(current.banner)})` }}><div><span className="tfnav-feature-label">♧ &nbsp; Featured Category</span><h2>{current.heading}</h2><p>{current.intro}</p><div className="tfnav-feature-badges"><span>♧ &nbsp; <b>HPLC Verified</b><small>Premium Spec</small></span><span>♧ &nbsp; <b>Ethical Sourcing</b><small>Direct Sourced</small></span><span>♧ &nbsp; <b>Export Standard</b><small>Grade A</small></span></div></div></div><div className="tfnav-products-heading"><h3>{current.label}</h3><a href={href('/products')}>View all products <Svg type="right" size={15} /></a></div><div className="tfnav-carousel-wrap"><div className="tfnav-product-list" ref={strip}>{current.products.map(([name, image, slug]) => <a className="tfnav-product" href={href(`/products/${slug}`)} key={name}><img src={img(image)} alt="" /><strong>{name}</strong><small>● &nbsp; {current.tag}</small></a>)}</div><button className="tfnav-carousel-next" type="button" aria-label="Show more products" onClick={() => strip.current?.scrollBy({ left: 240, behavior: 'smooth' })}><Svg type="arrow" size={17} /></button></div></div></div>
+  return (
+    <div className="tfnav-products-menu">
+      <div className="tfnav-category-column">
+        <div className="tfnav-category-title"><span>B2B Offerings</span><h2>Product Categories</h2></div>
+        {categories.map((category) => (
+          <button
+            type="button"
+            key={category.id}
+            className={`tfnav-category ${category.id === current.id ? 'selected' : ''} ${category.id}`}
+            onMouseEnter={() => setSelected(category.id)}
+            onFocus={() => setSelected(category.id)}
+            onClick={() => setSelected(category.id)}
+          >
+            <img src={img(category.image)} alt="" />
+            <span><strong>{category.name}</strong><small>{category.desc}</small></span>
+            <Svg type="right" />
+          </button>
+        ))}
+        <a className="tfnav-all-products" href="/products" onClick={(e) => onNavigate(e, '/products')}>
+          ♧ &nbsp; View all B2B products <Svg type="arrow" size={15} />
+        </a>
+      </div>
+      <div className="tfnav-feature-column">
+        <div className="tfnav-feature-banner" style={{ backgroundImage: `linear-gradient(90deg,rgba(250,251,251,.98),rgba(250,251,251,.88) 48%,rgba(250,251,251,.12)),url(${img(current.banner)})` }}>
+          <div>
+            <span className="tfnav-feature-label">♧ &nbsp; Featured Category</span>
+            <h2>{current.heading}</h2>
+            <p>{current.intro}</p>
+            <div className="tfnav-feature-badges">
+              <span>♧ &nbsp; <b>HPLC Verified</b><small>Premium Spec</small></span>
+              <span>♧ &nbsp; <b>Ethical Sourcing</b><small>Direct Sourced</small></span>
+              <span>♧ &nbsp; <b>Export Standard</b><small>Grade A</small></span>
+            </div>
+          </div>
+        </div>
+        <div className="tfnav-products-heading">
+          <h3>{current.label}</h3>
+          <a href="/products" onClick={(e) => onNavigate(e, '/products')}>View all products <Svg type="right" size={15} /></a>
+        </div>
+        <div className="tfnav-carousel-wrap">
+          <div className="tfnav-product-list" ref={strip}>
+            {current.products.map(([name, image, slug]) => (
+              <a className="tfnav-product" href={`/products/${slug}`} key={name} onClick={(e) => onNavigate(e, `/products/${slug}`)}>
+                <img src={img(image)} alt={name} />
+                <strong>{name}</strong>
+                <small>● &nbsp; {current.tag}</small>
+              </a>
+            ))}
+          </div>
+          <button className="tfnav-carousel-next" type="button" aria-label="Show more products" onClick={() => strip.current?.scrollBy({ left: 240, behavior: 'smooth' })}>
+            <Svg type="arrow" size={17} />
+          </button>
+        </div>
+      </div>
+    </div>
+  )
 }
 
-function MegaMenu({ menu, selected, setSelected }) {
-  if (menu === 'crop') return <ProductMenu selected={selected} setSelected={setSelected} />
-  if (menu === 'about') return <div className="tfnav-info-menu"><div className="tfnav-intro-card"><span>Get to know us</span><h2>Growing a Better Future</h2><p>From the farms of Koraput to global markets, discover the people, vision and values behind TFarms.</p><a href={href('/about')}>Explore TFarms <Svg type="arrow" size={15} /></a></div><div className="tfnav-about-columns">{aboutGroups.map(([title, items]) => <LinkGrid key={title} title={title} items={items} />)}</div></div>
-  if (menu === 'ecosystem') return <div className="tfnav-info-menu"><div className="tfnav-intro-card"><span>Group Ecosystem</span><h2>Integrated Value Chain</h2><p>Controlling every node from R&amp;D and precision hydroponics to industrial processing, compound extraction, and global trade.</p><a href={href('/ecosystem')}>View Our Ecosystem <Svg type="arrow" size={15} /></a></div><div className="tfnav-ecosystem-links"><LinkGrid title="Our Divisions" items={ecosystem} /></div></div>
-  if (menu === 'contact') return <div className="tfnav-info-menu tfnav-contact-menu"><div className="tfnav-intro-card"><span>Connect with us</span><h2>Let's Grow Together</h2><p>Get in touch with our team for product specifications, samples and bulk sourcing.</p><p><b>+91 9348354248</b><br />shaasyaswornam@gmail.com<br />Shailashree Vihar, Bhubaneswar</p><a href={href('/contact')}>Request a Sample <Svg type="arrow" size={15} /></a></div><LinkGrid title="Quick Links" items={contacts} /><div className="tfnav-quote-card">“TFarms gave us farm-to-gate traceability and a 7.5%+ curcumin batch that passed every EU lab check.”<br /><br /><strong>— B2B Buyer, Global Wellness Brand</strong></div></div>
+function MegaMenu({ menu, selected, setSelected, onNavigate }) {
+  if (menu === 'crop') return <ProductMenu selected={selected} setSelected={setSelected} onNavigate={onNavigate} />
+  if (menu === 'about') {
+    return (
+      <div className="tfnav-info-menu">
+        <div className="tfnav-intro-card">
+          <span>Get to know us</span>
+          <h2>Growing a Better Future</h2>
+          <p>From the farms of Koraput to global markets, discover the people, vision and values behind TFarms.</p>
+          <a href="/about" onClick={(e) => onNavigate(e, '/about')}>Explore TFarms <Svg type="arrow" size={15} /></a>
+        </div>
+        <div className="tfnav-about-columns">
+          {aboutGroups.map(([title, items]) => <LinkGrid key={title} title={title} items={items} onNavigate={onNavigate} />)}
+        </div>
+      </div>
+    )
+  }
+  if (menu === 'ecosystem') {
+    return (
+      <div className="tfnav-info-menu">
+        <div className="tfnav-intro-card">
+          <span>Group Ecosystem</span>
+          <h2>Integrated Value Chain</h2>
+          <p>Controlling every node from R&amp;D and precision hydroponics to industrial processing, compound extraction, and global trade.</p>
+          <a href="/ecosystem" onClick={(e) => onNavigate(e, '/ecosystem')}>View Our Ecosystem <Svg type="arrow" size={15} /></a>
+        </div>
+        <div className="tfnav-ecosystem-links">
+          <LinkGrid title="Our Divisions" items={ecosystem} onNavigate={onNavigate} />
+        </div>
+      </div>
+    )
+  }
+  if (menu === 'contact') {
+    return (
+      <div className="tfnav-info-menu tfnav-contact-menu">
+        <div className="tfnav-intro-card">
+          <span>Connect with us</span>
+          <h2>Let&apos;s Grow Together</h2>
+          <p>Get in touch with our team for product specifications, samples and bulk sourcing.</p>
+          <p><b>+91 9348354248</b><br />shaasyaswornam@gmail.com<br />Shailashree Vihar, Bhubaneswar</p>
+          <a href="/contact" onClick={(e) => onNavigate(e, '/contact')}>Request a Sample <Svg type="arrow" size={15} /></a>
+        </div>
+        <LinkGrid title="Quick Links" items={contacts} onNavigate={onNavigate} />
+        <div className="tfnav-quote-card">
+          “TFarms gave us farm-to-gate traceability and a 7.5%+ curcumin batch that passed every EU lab check.”<br /><br />
+          <strong>— B2B Buyer, Global Wellness Brand</strong>
+        </div>
+      </div>
+    )
+  }
   return null
 }
 
-export default function Navbar() {
+export default function Navbar({ onNavigate }) {
   const [open, setOpen] = useState(null)
   const [mobile, setMobile] = useState(false)
   const [selected, setSelected] = useState('exotic-solution')
   const [dark, setDark] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const ref = useRef(null)
-  useEffect(() => { const scroll = () => setScrolled(window.scrollY > 20); const key = (event) => { if (event.key === 'Escape') { setOpen(null); setMobile(false) } }; const outside = (event) => { if (!ref.current?.contains(event.target)) { setOpen(null); setMobile(false) } }; window.addEventListener('scroll', scroll, { passive: true }); document.addEventListener('keydown', key); document.addEventListener('pointerdown', outside); return () => { window.removeEventListener('scroll', scroll); document.removeEventListener('keydown', key); document.removeEventListener('pointerdown', outside) } }, [])
-  useEffect(() => { document.documentElement.classList.toggle('tfnav-dark-mode', dark); return () => document.documentElement.classList.remove('tfnav-dark-mode') }, [dark])
-  return <header className={`tfnav-header ${scrolled ? 'scrolled' : ''}`} ref={ref} onMouseLeave={() => setOpen(null)}><div className="tfnav-bar"><a className="tfnav-logo" href="#top" aria-label="TFarms home" onClick={() => { setOpen(null); setMobile(false) }}><img src={`${base}/logo.png`} alt="TFarms" /></a><nav className="tfnav-desktop" aria-label="Primary navigation">{navItems.map(([name, key, path]) => <div className={`tfnav-navitem ${open === key && key ? 'active' : ''}`} key={name} onMouseEnter={() => setOpen(key)}>{key ? <button type="button" aria-expanded={open === key} aria-controls="tfnav-mega-menu" onClick={() => setOpen(open === key ? null : key)}>{name}<Svg type="down" size={14} /></button> : <a href={href(path)}>{name}</a>}{open === key && key && <span className="tfnav-pointer" />}</div>)}</nav><div className="tfnav-actions"><a className="tfnav-icon-button tfnav-store" href={href('/store')} aria-label="Store"><Svg type="cart" size={23} /></a><button className="tfnav-icon-button tfnav-theme" type="button" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} aria-pressed={dark} onClick={() => setDark(!dark)}><Svg type="moon" size={22} /></button><a className="tfnav-contact-button" href={href('/contact')}><span>Contact us</span><span className="tfnav-contact-arrow"><Svg type="right" size={16} /></span></a><button className="tfnav-mobile-trigger" type="button" aria-label={mobile ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobile} aria-controls="tfnav-mobile-menu" onClick={() => { setMobile(!mobile); setOpen(null) }}><Svg type={mobile ? 'close' : 'menu'} size={24} /></button></div></div>{open && <div className="tfnav-mega" id="tfnav-mega-menu"><MegaMenu menu={open} selected={selected} setSelected={setSelected} /></div>}{mobile && <div className="tfnav-mobile-menu" id="tfnav-mobile-menu"><a href="#top" onClick={() => setMobile(false)}>Home</a>{navItems.map(([name, key, path]) => <div key={name}>{key ? <><button type="button" onClick={() => setOpen(open === key ? null : key)} aria-expanded={open === key}>{name}<Svg type="down" size={15} /></button>{open === key && <div className="tfnav-mobile-submenu">{(key === 'about' ? aboutGroups.flatMap((group) => group[1]) : key === 'ecosystem' ? ecosystem : key === 'contact' ? contacts : categories.map((category) => [category.name, category.desc, `/products?crop=${category.id}`])).map(([item, , destination]) => <a key={item} href={href(destination)}>{item}</a>)}</div>}</> : <a href={href(path)}>{name}</a>}</div>)}</div>}</header>
+
+  const handleLink = (event, path) => {
+    setOpen(null)
+    setMobile(false)
+    if (onNavigate) onNavigate(event, path)
+  }
+
+  useEffect(() => {
+    const scroll = () => setScrolled(window.scrollY > 20)
+    const key = (event) => { if (event.key === 'Escape') { setOpen(null); setMobile(false) } }
+    const outside = (event) => { if (!ref.current?.contains(event.target)) { setOpen(null); setMobile(false) } }
+    window.addEventListener('scroll', scroll, { passive: true })
+    document.addEventListener('keydown', key)
+    document.addEventListener('pointerdown', outside)
+    return () => {
+      window.removeEventListener('scroll', scroll)
+      document.removeEventListener('keydown', key)
+      document.removeEventListener('pointerdown', outside)
+    }
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('tfnav-dark-mode', dark)
+    return () => document.documentElement.classList.remove('tfnav-dark-mode')
+  }, [dark])
+
+  return (
+    <header className={`tfnav-header ${scrolled ? 'scrolled' : ''}`} ref={ref} onMouseLeave={() => setOpen(null)}>
+      <div className="tfnav-bar">
+        <a className="tfnav-logo" href="/" aria-label="TFarms home" onClick={(e) => handleLink(e, '/')}>
+          <img src={`${base}/logo.png`} alt="TFarms" />
+        </a>
+        <nav className="tfnav-desktop" aria-label="Primary navigation">
+          {navItems.map(([name, key, path]) => (
+            <div className={`tfnav-navitem ${open === key && key ? 'active' : ''}`} key={name} onMouseEnter={() => setOpen(key)}>
+              {key ? (
+                <button type="button" aria-expanded={open === key} aria-controls="tfnav-mega-menu" onClick={() => handleLink({ preventDefault() {} }, path)}>
+                  {name}<Svg type="down" size={14} />
+                </button>
+              ) : (
+                <a href={path} onClick={(e) => handleLink(e, path)}>{name}</a>
+              )}
+              {open === key && key && <span className="tfnav-pointer" />}
+            </div>
+          ))}
+        </nav>
+        <div className="tfnav-actions">
+          <a className="tfnav-icon-button tfnav-store" href="/store" onClick={(e) => handleLink(e, '/store')} aria-label="Store">
+            <Svg type="cart" size={23} />
+          </a>
+          <button className="tfnav-icon-button tfnav-theme" type="button" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} aria-pressed={dark} onClick={() => setDark(!dark)}>
+            <Svg type="moon" size={22} />
+          </button>
+          <a className="tfnav-contact-button" href="/contact" onClick={(e) => handleLink(e, '/contact')}>
+            <span>Contact us</span><span className="tfnav-contact-arrow"><Svg type="right" size={16} /></span>
+          </a>
+          <button className="tfnav-mobile-trigger" type="button" aria-label={mobile ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobile} aria-controls="tfnav-mobile-menu" onClick={() => { setMobile(!mobile); setOpen(null) }}>
+            <Svg type={mobile ? 'close' : 'menu'} size={24} />
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div className="tfnav-mega" id="tfnav-mega-menu">
+          <MegaMenu menu={open} selected={selected} setSelected={setSelected} onNavigate={handleLink} />
+        </div>
+      )}
+
+      {mobile && (
+        <div className="tfnav-mobile-menu" id="tfnav-mobile-menu">
+          <a href="/" onClick={(e) => handleLink(e, '/')}>Home</a>
+          {navItems.map(([name, key, path]) => (
+            <div key={name}>
+              {key ? (
+                <>
+                  <button type="button" onClick={() => setOpen(open === key ? null : key)} aria-expanded={open === key}>
+                    {name}<Svg type="down" size={15} />
+                  </button>
+                  {open === key && (
+                    <div className="tfnav-mobile-submenu">
+                      {(key === 'about'
+                        ? aboutGroups.flatMap((group) => group[1])
+                        : key === 'ecosystem'
+                        ? ecosystem
+                        : key === 'contact'
+                        ? contacts
+                        : categories.map((category) => [category.name, category.desc, `/products?crop=${category.id}`])
+                      ).map(([item, , destination]) => (
+                        <a key={item} href={destination} onClick={(e) => handleLink(e, destination)}>{item}</a>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <a href={path} onClick={(e) => handleLink(e, path)}>{name}</a>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </header>
+  )
 }
