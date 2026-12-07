@@ -105,8 +105,8 @@ function MegaMenu({ menu, selected, setSelected, onNavigate }) {
         <div className="tfnav-intro-card">
           <span>Get to know us</span>
           <h2>Growing a Better Future</h2>
-          <p>From the farms of Koraput to global markets, discover the people, vision and values behind TFarms.</p>
-          <a href="/about" onClick={(e) => onNavigate(e, '/about')}>Explore TFarms <Svg type="arrow" size={15} /></a>
+          <p>From the farms of Koraput to global markets, discover the people, vision and values behind Shaasya Swornam.</p>
+          <a href="/about" onClick={(e) => onNavigate(e, '/about')}>Explore Shaasya Swornam <Svg type="arrow" size={15} /></a>
         </div>
         <div className="tfnav-about-columns">
           {aboutGroups.map(([title, items]) => <LinkGrid key={title} title={title} items={items} onNavigate={onNavigate} />)}
@@ -141,7 +141,7 @@ function MegaMenu({ menu, selected, setSelected, onNavigate }) {
         </div>
         <LinkGrid title="Quick Links" items={contacts} onNavigate={onNavigate} />
         <div className="tfnav-quote-card">
-          “TFarms gave us farm-to-gate traceability and a 7.5%+ curcumin batch that passed every EU lab check.”<br /><br />
+          “Shaasya Swornam gave us farm-to-gate traceability and a 7.5%+ curcumin batch that passed every EU lab check.”<br /><br />
           <strong>— B2B Buyer, Global Wellness Brand</strong>
         </div>
       </div>
@@ -186,8 +186,8 @@ export default function Navbar({ onNavigate }) {
   return (
     <header className={`tfnav-header ${scrolled ? 'scrolled' : ''}`} ref={ref} onMouseLeave={() => setOpen(null)}>
       <div className="tfnav-bar">
-        <a className="tfnav-logo" href="/" aria-label="TFarms home" onClick={(e) => handleLink(e, '/')}>
-          <img src={`${base}/logo.png`} alt="TFarms" />
+        <a className="tfnav-logo" href="/" aria-label="Shaasya Swornam home" onClick={(e) => handleLink(e, '/')}>
+          <img src="/logo.png" alt="Shaasya Swornam" />
         </a>
         <nav className="tfnav-desktop" aria-label="Primary navigation">
           {navItems.map(([name, key, path]) => (

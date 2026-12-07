@@ -247,7 +247,7 @@ export default function SubPages({ pathname, search, onNavigate }) {
     return (
       <div>
         <PageHero
-          eyebrow="TFarms Ecosystem"
+          eyebrow="Our Ecosystem"
           title="Integrated Agribusiness Ecosystem"
           subtitle="Controlling every node from R&D and precision hydroponics to industrial processing, compound extraction, and global trade."
           onNavigate={onNavigate}
@@ -306,7 +306,7 @@ export default function SubPages({ pathname, search, onNavigate }) {
     '/company-overview': {
       eyebrow: 'Company Overview',
       title: 'Vertical Integration From Koraput Soil to Global Formulation',
-      subtitle: 'Combining TFarms Group R&D and global exports with Farmbook FPC industrial spice processing.',
+      subtitle: 'Combining Shaasya Swornam R&D and global exports with Farmbook FPC industrial spice processing.',
       cards: [
         ['₹20+ Crore', 'Existing Annual Revenue'],
         ['5 Divisions', 'Agro, Extracts, Spices, Hydroponics & Tech'],
