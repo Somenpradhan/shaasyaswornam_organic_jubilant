@@ -348,11 +348,35 @@ function LeadershipTeamPage({ onNavigate }) {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-12 max-w-4xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-zinc-900 leading-tight">
-            Team Members
+        <div className="text-center mb-16 max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black tracking-widest uppercase bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 shadow-sm mb-6">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            Corporate Governance &amp; Structure
+          </div>
+          <h1 className="text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-[0.95]">
+            <span className="block text-zinc-900">Leadership</span>
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-amber-500">
+              Architecture
+            </span>
           </h1>
+          <p className="mt-8 text-base sm:text-lg text-zinc-600 font-medium leading-relaxed max-w-3xl mx-auto">
+            Directing high-altitude precision agriculture, automated hydroponic polyhouses, and ethical contract farming across Odisha’s highland valleys.
+          </p>
+          <div className="mt-10 flex flex-col items-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Scroll to explore</span>
+            <span className="w-6 h-6 rounded-full border border-zinc-300 flex items-center justify-center" aria-hidden="true">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            </span>
+          </div>
         </div>
+
+        <section aria-labelledby="team-members-heading" className="pt-4">
+          <h2
+            id="team-members-heading"
+            className="text-center text-5xl sm:text-6xl font-black tracking-tight text-zinc-900 mb-16"
+          >
+            Team Members
+          </h2>
 
         <div className="w-full max-w-6xl mx-auto px-4 md:px-8 pb-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
@@ -397,6 +421,7 @@ function LeadershipTeamPage({ onNavigate }) {
             ))}
           </div>
         </div>
+        </section>
 
         <div className="mt-8 text-center max-w-2xl mx-auto">
           <p className="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4">Join the mission</p>
