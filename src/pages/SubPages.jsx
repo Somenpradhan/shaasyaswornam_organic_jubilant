@@ -8,17 +8,17 @@ function PageHero({ eyebrow, title, subtitle, ctaLabel = 'Request a Sample', cta
     <section
       className="relative overflow-hidden text-white px-6"
       style={{
-        background: 'linear-gradient(135deg, #041d10 0%, #08341d 55%, #051c10 100%)',
+        background: 'linear-gradient(135deg, #02130a 0%, #062515 55%, #03170d 100%)',
         paddingTop: 'clamp(124px, 8.5vw, 150px)',
-        paddingBottom: '72px',
+        paddingBottom: '76px',
       }}
     >
       <div className="mx-auto max-w-7xl relative z-10">
         <span
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-[0.2em] mb-5"
           style={{
-            backgroundColor: 'rgba(255, 255, 255, 0.12)',
-            border: '1px solid rgba(255, 255, 255, 0.22)',
+            backgroundColor: 'rgba(0, 0, 0, 0.35)',
+            border: '1px solid rgba(167, 243, 208, 0.3)',
             color: '#a7f3d0',
           }}
         >
@@ -27,11 +27,11 @@ function PageHero({ eyebrow, title, subtitle, ctaLabel = 'Request a Sample', cta
         </span>
         <h1
           className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight max-w-4xl leading-tight mb-5 text-white"
-          style={{ fontFamily: 'var(--font-kanit), sans-serif' }}
+          style={{ fontFamily: 'var(--font-kanit), sans-serif', color: '#ffffff' }}
         >
           {title}
         </h1>
-        <p className="text-base sm:text-lg max-w-2xl leading-relaxed font-medium mb-8" style={{ color: '#d4e2d8' }}>
+        <p className="text-base sm:text-lg max-w-2xl leading-relaxed font-medium mb-8" style={{ color: '#e2efe6' }}>
           {subtitle}
         </p>
         <div className="flex flex-wrap gap-4">
@@ -39,7 +39,7 @@ function PageHero({ eyebrow, title, subtitle, ctaLabel = 'Request a Sample', cta
             href={ctaHref}
             onClick={(e) => onNavigate(e, ctaHref)}
             className="inline-flex items-center gap-2 text-white rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-wider transition-all shadow-lg"
-            style={{ backgroundColor: '#1d7f1b' }}
+            style={{ backgroundColor: '#166e14', color: '#ffffff' }}
           >
             {ctaLabel}
           </a>
@@ -48,8 +48,9 @@ function PageHero({ eyebrow, title, subtitle, ctaLabel = 'Request a Sample', cta
             onClick={(e) => onNavigate(e, '/')}
             className="inline-flex items-center gap-2 text-white rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-wider transition-all"
             style={{
-              backgroundColor: 'rgba(255, 255, 255, 0.14)',
-              border: '1px solid rgba(255, 255, 255, 0.28)',
+              backgroundColor: 'rgba(0, 0, 0, 0.32)',
+              border: '1px solid rgba(255, 255, 255, 0.32)',
+              color: '#ffffff',
             }}
           >
             Back to Home
@@ -122,27 +123,25 @@ function CompanyOverviewPage({ onNavigate }) {
   ]
 
   return (
-    <div className="relative min-h-screen bg-background pb-14" style={{ paddingTop: 'clamp(112px, 8vw, 138px)' }}>
-      <div className="mx-auto max-w-4xl px-6 relative z-10">
-        <div className="text-center mb-10">
-          <span className="sub-title">Corporate Structure</span>
-          <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-zinc-900 mt-2">
-            Company <span className="hero-heading">Overview</span>
-          </h1>
-          <p className="mt-4 text-sm md:text-base text-zinc-700 font-medium max-w-xl mx-auto">
-            Our history, vision, and operational scale. Leading the transition to tech-integrated climate-smart cultivation.
-          </p>
-        </div>
-
-        <div className="bg-white border border-zinc-200/80 rounded-[3rem] p-8 sm:p-10 shadow-xl space-y-8">
+    <div className="relative min-h-screen bg-background pb-14">
+      <PageHero
+        eyebrow="Corporate Structure"
+        title="Company Overview"
+        subtitle="Our history, vision, and operational scale. Leading the transition to tech-integrated climate-smart cultivation."
+        ctaLabel="Get in Touch"
+        ctaHref="/contact"
+        onNavigate={onNavigate}
+      />
+      <div className="mx-auto max-w-4xl px-6 relative z-10 py-12">
+        <div className="bg-white border border-zinc-200 rounded-[3rem] p-8 sm:p-10 shadow-xl space-y-8">
           <div className="space-y-4">
             <h2 className="text-2xl md:text-3xl font-black text-zinc-900 leading-tight uppercase">
               An Integrated Agribusiness Leader
             </h2>
-            <p className="text-sm text-zinc-700 leading-relaxed font-medium">
+            <p className="text-sm leading-relaxed font-medium" style={{ color: '#27352c' }}>
               Shaasya Swornam represents a diversified agritech enterprise, structuring operations under specialized divisions that span agricultural R&amp;D, closed-loop hydroponics, spice processing, and standardized compound extraction.
             </p>
-            <p className="text-sm text-zinc-700 leading-relaxed font-medium">
+            <p className="text-sm leading-relaxed font-medium" style={{ color: '#27352c' }}>
               By controlling every node of the value chain from seed selection to active compound solvent extraction (such as standardized Curcumin and Oleoresin), we ensure complete transparency, superior quality standards, and certified ethical practices across all domestic and export channels.
             </p>
           </div>
@@ -153,31 +152,38 @@ function CompanyOverviewPage({ onNavigate }) {
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {milestones.map(([title, body, icon]) => (
-                <div key={title} className="p-6 rounded-2xl border border-zinc-200 bg-zinc-50 hover:border-primary/30 transition-all flex gap-4">
-                  <div className="h-10 w-10 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                <div
+                  key={title}
+                  className="p-6 rounded-2xl border border-zinc-200 transition-all flex gap-4"
+                  style={{ backgroundColor: '#eef3ef' }}
+                >
+                  <div className="h-10 w-10 shrink-0 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#0f5132', color: '#ffffff' }}>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
                       {icon}
                     </svg>
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-sm font-bold text-zinc-900">{title}</h4>
-                    <p className="text-xs text-zinc-700 leading-relaxed font-medium">{body}</p>
+                    <h4 className="text-sm font-bold text-zinc-950">{title}</h4>
+                    <p className="text-xs leading-relaxed font-medium" style={{ color: '#2b3b31' }}>{body}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="p-8 rounded-[2rem] bg-gradient-to-br from-primary/10 to-emerald-500/10 border border-primary/20 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div
+            className="p-8 rounded-[2rem] flex flex-col sm:flex-row items-center justify-between gap-6"
+            style={{ background: 'linear-gradient(135deg, #062816 0%, #0d4426 100%)', color: '#ffffff' }}
+          >
             <div className="space-y-1">
-              <h4 className="text-base font-bold text-zinc-950">Interested in Partnering?</h4>
-              <p className="text-xs text-zinc-700 font-medium">Explore wholesale distribution options or join our contract network.</p>
+              <h4 className="text-base font-bold text-white">Interested in Partnering?</h4>
+              <p className="text-xs font-medium" style={{ color: '#d4e6da' }}>Explore wholesale distribution options or join our contract network.</p>
             </div>
             <a
               href="/contact"
               onClick={(e) => onNavigate(e, '/contact')}
               className="h-12 px-6 rounded-full text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shrink-0 shadow-md"
-              style={{ backgroundColor: '#1d7f1b' }}
+              style={{ backgroundColor: '#1d7f1b', color: '#ffffff' }}
             >
               Get in Touch
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
@@ -609,12 +615,16 @@ export default function SubPages({ pathname, search, onNavigate }) {
   return (
     <div>
       <PageHero eyebrow={meta.eyebrow} title={meta.title} subtitle={meta.subtitle} onNavigate={onNavigate} />
-      <section className="py-14 px-6 bg-white">
+      <section className="py-14 px-6" style={{ backgroundColor: '#f3f6f4' }}>
         <div className="mx-auto max-w-7xl grid md:grid-cols-3 gap-6">
           {meta.cards.map(([heading, body]) => (
-            <div key={heading} className="p-8 rounded-3xl bg-zinc-50 border border-zinc-200 shadow-sm">
-              <h2 className="text-xl font-black text-[#0F5132] mb-2">{heading}</h2>
-              <p className="text-sm text-zinc-700 leading-relaxed">{body}</p>
+            <div
+              key={heading}
+              className="p-8 rounded-3xl shadow-md"
+              style={{ backgroundColor: '#072213', border: '1px solid rgba(167, 243, 208, 0.18)' }}
+            >
+              <h2 className="text-xl font-black mb-2" style={{ color: '#D4A017' }}>{heading}</h2>
+              <p className="text-sm leading-relaxed font-medium" style={{ color: '#e2efe6' }}>{body}</p>
             </div>
           ))}
         </div>
