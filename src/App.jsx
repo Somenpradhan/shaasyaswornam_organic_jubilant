@@ -153,8 +153,18 @@ export default function App() {
       <footer className="relative z-10 bg-gradient-to-br from-[#0c2e1d] via-[#05180f] to-[#020a06] text-white overflow-hidden rounded-t-3xl md:rounded-t-[3rem] mt-8 shadow-2xl border-t border-white/5">
         <div className="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#086248]" />
+          <style>{`
+            @keyframes footer-wave-float {
+              from { transform: translateY(0); }
+              to { transform: translateY(-8px); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .footer-water-wave { animation: none !important; }
+            }
+          `}</style>
           <svg
-            className="absolute inset-x-0 top-[13%] h-[87%] w-full"
+            className="footer-water-wave absolute inset-x-0 bottom-[-8px] h-[42%] w-full"
+            style={{ animation: 'footer-wave-float 7s ease-in-out infinite alternate' }}
             viewBox="0 0 1440 400"
             preserveAspectRatio="none"
             xmlns="http://www.w3.org/2000/svg"
