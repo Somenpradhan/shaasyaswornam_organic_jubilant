@@ -150,47 +150,34 @@ export default function App() {
         )}
       </main>
 
-      <footer className="relative z-10 bg-gradient-to-br from-[#0c2e1d] via-[#05180f] to-[#020a06] text-white overflow-hidden rounded-t-3xl md:rounded-t-[3rem] mt-8 shadow-2xl border-t border-white/5">
+      <footer
+        className="relative z-10 text-white overflow-hidden rounded-t-3xl md:rounded-t-[3rem] mt-8 shadow-2xl border-t border-white/5"
+        style={{ background: 'linear-gradient(180deg, #0b684e 0%, #07583f 100%)' }}
+      >
         <div className="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#086248]" />
-          <style>{`
-            @keyframes footer-wave-float {
-              from { transform: translateY(0); }
-              to { transform: translateY(-8px); }
-            }
-            @media (prefers-reduced-motion: reduce) {
-              .footer-water-wave { animation: none !important; }
-            }
-          `}</style>
           <svg
-            className="footer-water-wave absolute inset-x-0 bottom-[-8px] h-[42%] w-full"
-            style={{ animation: 'footer-wave-float 7s ease-in-out infinite alternate' }}
-            viewBox="0 0 1440 400"
+            className="absolute inset-x-0 top-0 w-full"
+            style={{ height: 'clamp(68px, 5vw, 100px)' }}
+            viewBox="0 0 1440 110"
             preserveAspectRatio="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <defs>
-              <linearGradient id="footer-water-gradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#0b684e" />
-                <stop offset="1" stopColor="#07583f" />
-              </linearGradient>
-            </defs>
             <path
-              d="M0 55 C170 12 285 8 470 22 C690 40 805 63 1010 48 C1180 36 1315 24 1440 43 L1440 400 L0 400 Z"
-              fill="url(#footer-water-gradient)"
+              d="M0 0 H1440 V36 C1300 22 1190 29 1040 42 C850 58 735 55 545 34 C350 12 205 18 0 70 Z"
+              fill="#04190f"
             />
             <path
-              d="M0 55 C170 12 285 8 470 22 C690 40 805 63 1010 48 C1180 36 1315 24 1440 43"
+              d="M0 70 C205 18 350 12 545 34 C735 55 850 58 1040 42 C1190 29 1300 22 1440 36"
               fill="none"
               stroke="#15936a"
-              strokeOpacity=".48"
-              strokeWidth="5"
+              strokeOpacity=".68"
+              strokeWidth="4"
             />
             <path
-              d="M0 71 C185 30 315 27 492 39 C680 52 817 77 1010 63 C1185 50 1310 42 1440 57"
+              d="M0 86 C205 34 350 28 545 49 C735 70 850 73 1040 57 C1190 44 1300 37 1440 51"
               fill="none"
               stroke="#20a276"
-              strokeOpacity=".2"
+              strokeOpacity=".25"
               strokeWidth="3"
             />
           </svg>
