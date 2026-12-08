@@ -201,30 +201,28 @@ function CompanyOverviewPage({ onNavigate }) {
 function LeadershipTeamPage({ onNavigate }) {
   const leaders = [
     {
-      name: 'Swadhin Nayak',
-      role: 'Founder & CEO',
-      image: 'https://www.tfarms.in/assets/images/team/Swadhin.webp',
-      quote:
-        '"Pioneering automated agribusiness operations and soil-less greenhouse infrastructure globally since its founding in 2019."',
+      name: 'Biswajit Matia',
+      role: 'Director',
+      image: '/biswajit-matia.png',
+      quote: '"Building disciplined operations and sustainable growth across the organisation."',
       story:
-        'Swadhin founded Shaasya Swornam after witnessing the gap between Odisha’s tribal farm potential and global buyers. He began by uniting smallholder growers around fair contracts and traceable processing.',
+        'Biswajit Matia provides strategic direction for the team, bringing operational focus and a strong commitment to building reliable agribusiness partnerships.',
       vision:
-        "To make Shaasya Swornam the world's most trusted source of ethically produced high-curcumin turmeric and phyto-extracts, powered by tribal farming communities.",
+        'To strengthen sustainable agriculture through accountable leadership and measurable execution.',
       experience:
-        '5+ years across agribusiness strategy, protected greenhouse engineering, and export supply-chain operations in India and Southeast Asia.',
+        'Business operations, organisational leadership and agriculture-focused project delivery.',
     },
     {
-      name: 'Goutam Patro',
-      role: 'Co-Founder',
-      image: 'https://www.tfarms.in/assets/images/team/Goutam.webp',
-      quote:
-        '"Directing structural greenhouse development and high-efficiency polyhouse engineering designs."',
+      name: 'Soumya Ranjan Choudhury',
+      role: 'Director',
+      image: '/soumya-ranjan-choudhury.png',
+      quote: '"Turning farmer-first strategies into resilient and scalable agricultural systems."',
       story:
-        'Goutam joined to translate farm-level vision into engineered, climate-resilient infrastructure. He oversees every structural decision from soil-less polyhouses to solar dryers.',
+        'Soumya Ranjan Choudhury leads with a clear focus on responsible growth, community partnerships and the long-term future of sustainable farming.',
       vision:
-        'To design farm infrastructure that reduces resource waste, extends growing seasons, and protects crop purity from seed to pack.',
+        'To create transparent farm-to-market systems that deliver value for producers and buyers.',
       experience:
-        'Deep background in civil and agricultural structural design, with hands-on execution of controlled-environment greenhouses across Odisha.',
+        'Strategic planning, stakeholder coordination and agricultural value-chain development.',
     },
   ]
 
