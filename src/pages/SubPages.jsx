@@ -132,7 +132,7 @@ function CompanyOverviewPage({ onNavigate }) {
         ctaHref="/contact"
         onNavigate={onNavigate}
       />
-      <div className="mx-auto max-w-4xl px-6 relative z-10 py-12">
+      <div className="mx-auto max-w-4xl px-6 relative z-10 py-14">
         <div className="bg-white border border-zinc-200 rounded-[3rem] p-8 sm:p-10 shadow-xl space-y-8">
           <div className="space-y-4">
             <h2 className="text-2xl md:text-3xl font-black text-zinc-900 leading-tight uppercase">
@@ -192,6 +192,166 @@ function CompanyOverviewPage({ onNavigate }) {
               </svg>
             </a>
           </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function LeadershipTeamPage({ onNavigate }) {
+  const leaders = [
+    {
+      name: 'Swadhin Nayak',
+      role: 'Founder & CEO',
+      image: 'https://www.tfarms.in/assets/images/team/Swadhin.webp',
+      quote:
+        '"Pioneering automated agribusiness operations and soil-less greenhouse infrastructure globally since its founding in 2019."',
+      story:
+        'Swadhin founded Shaasya Swornam after witnessing the gap between Odisha’s tribal farm potential and global buyers. He began by uniting smallholder growers around fair contracts and traceable processing.',
+      vision:
+        "To make Shaasya Swornam the world's most trusted source of ethically produced high-curcumin turmeric and phyto-extracts, powered by tribal farming communities.",
+      experience:
+        '5+ years across agribusiness strategy, protected greenhouse engineering, and export supply-chain operations in India and Southeast Asia.',
+    },
+    {
+      name: 'Goutam Patro',
+      role: 'Co-Founder',
+      image: 'https://www.tfarms.in/assets/images/team/Goutam.webp',
+      quote:
+        '"Directing structural greenhouse development and high-efficiency polyhouse engineering designs."',
+      story:
+        'Goutam joined to translate farm-level vision into engineered, climate-resilient infrastructure. He oversees every structural decision from soil-less polyhouses to solar dryers.',
+      vision:
+        'To design farm infrastructure that reduces resource waste, extends growing seasons, and protects crop purity from seed to pack.',
+      experience:
+        'Deep background in civil and agricultural structural design, with hands-on execution of controlled-environment greenhouses across Odisha.',
+    },
+  ]
+
+  return (
+    <div
+      className="relative min-h-screen pb-14 bg-gradient-to-b from-zinc-50 via-white to-zinc-50 overflow-x-clip"
+      style={{ paddingTop: 'clamp(112px, 8vw, 138px)' }}
+    >
+      {/* Subtle botanical SVG line-art background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-[1] opacity-[0.06] select-none">
+        <svg className="absolute top-10 left-[-10%] w-[50%] max-w-[600px] h-auto text-zinc-900" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 250 C120 220, 200 320, 300 240 C380 180, 420 300, 480 270" stroke="currentColor" strokeWidth="1" strokeDasharray="5 5" />
+          <path d="M30 200 C100 170, 180 270, 280 190 C360 130, 400 250, 460 220" stroke="currentColor" strokeWidth="1" />
+          <path d="M70 300 C140 270, 220 370, 320 290 C400 230, 440 350, 500 320" stroke="currentColor" strokeWidth="1" />
+          <path d="M10 150 C80 120, 160 220, 260 140 C340 80, 380 200, 440 170" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+        </svg>
+        <svg className="absolute top-[40%] right-[-5%] w-[35%] max-w-[400px] h-auto text-zinc-900 animate-float" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M80 60 C50 60, 40 90, 50 120 C60 150, 90 160, 120 150 C150 140, 160 110, 150 80 C140 50, 110 60, 80 60 Z" stroke="currentColor" strokeWidth="1.2" />
+          <path d="M50 100 C30 90, 20 110, 15 130 C10 140, 25 150, 40 135" stroke="currentColor" strokeWidth="1" />
+          <path d="M140 90 C160 80, 180 95, 190 115 C195 125, 185 135, 160 120" stroke="currentColor" strokeWidth="1" />
+          <path d="M100 150 C110 170, 125 185, 140 190 C150 192, 155 180, 130 165" stroke="currentColor" strokeWidth="1" />
+        </svg>
+        <svg className="absolute bottom-[20%] left-[-2%] w-[30%] max-w-[350px] h-auto text-zinc-900 animate-float-delayed" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ transform: 'rotate(25deg)' }}>
+          <path d="M100 270 C100 200, 100 100, 100 30" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M100 30 C50 60, 20 110, 30 180 C40 230, 80 260, 100 270" stroke="currentColor" strokeWidth="1.2" />
+          <path d="M100 30 C150 60, 180 110, 170 180 C160 230, 120 260, 100 270" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+        <svg className="absolute bottom-5 right-[5%] w-[40%] max-w-[500px] h-auto text-zinc-900" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="150" cy="150" r="140" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 6" />
+          <circle cx="150" cy="150" r="100" stroke="currentColor" strokeWidth="0.8" />
+          <circle cx="150" cy="150" r="60" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 4" />
+          <circle cx="150" cy="150" r="30" stroke="currentColor" strokeWidth="0.8" />
+        </svg>
+      </div>
+
+      {/* Ambient blurred glows */}
+      <div className="absolute inset-0 pointer-events-none opacity-30 overflow-hidden z-[0]">
+        <div className="absolute top-1/6 right-1/4 w-96 h-96 bg-emerald-500/15 rounded-full blur-[120px] animate-float" />
+        <div className="absolute bottom-1/4 left-1/5 w-[450px] h-[450px] bg-amber-500/15 rounded-full blur-[140px] animate-float-delayed" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-600/10 rounded-full blur-[160px] animate-pulse-slow" />
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
+        <div className="text-center mb-8 max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black tracking-widest uppercase bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 shadow-sm mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+              <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+              <path d="M20 2v4" />
+              <path d="M22 4h-4" />
+              <circle cx="4" cy="20" r="2" />
+            </svg>
+            Corporate Governance &amp; Structure
+          </div>
+
+          <h1 className="text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-zinc-900 leading-[0.95]">
+            Leadership{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-amber-500">
+              Architecture
+            </span>
+          </h1>
+
+          <p className="mt-6 text-sm sm:text-base text-zinc-700 font-medium leading-relaxed max-w-2xl mx-auto">
+            Directing high-altitude precision agriculture, automated hydroponic polyhouses, and ethical contract farming across Odisha’s highland valleys.
+          </p>
+        </div>
+
+        <div className="flex flex-col items-center mb-8">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-3">Scroll to explore</span>
+          <div className="w-5 h-5 rounded-full border border-zinc-300 flex items-center justify-center">
+            <div className="w-1 h-1 bg-primary rounded-full" />
+          </div>
+        </div>
+
+        <div className="w-full max-w-6xl mx-auto px-4 md:px-8 pb-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
+            {leaders.map((leader) => (
+              <div key={leader.name} className="h-full">
+                <div className="relative group overflow-hidden rounded-3xl bg-white/85 backdrop-blur-xl border border-zinc-200 shadow-xl p-6 sm:p-8 flex flex-col h-full">
+                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6">
+                    <div className="relative w-32 h-32 sm:w-40 sm:h-40 shrink-0 rounded-2xl overflow-hidden border-4 border-emerald-50 shadow-inner bg-zinc-100">
+                      <img
+                        alt={leader.name}
+                        className="object-cover transition-transform duration-700 group-hover:scale-105 w-full h-full"
+                        src={leader.image}
+                      />
+                    </div>
+                    <div className="text-center sm:text-left pt-2">
+                      <h3 className="text-2xl sm:text-3xl font-black text-zinc-900 mb-2">{leader.name}</h3>
+                      <div className="inline-flex items-center px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 text-sm font-bold tracking-wide uppercase">
+                        {leader.role}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-5 text-sm sm:text-base text-zinc-700 flex-1">
+                    <p className="font-medium text-zinc-900 italic border-l-2 border-emerald-500 pl-4">
+                      {leader.quote}
+                    </p>
+                    <div>
+                      <strong className="block text-zinc-900 uppercase text-xs tracking-wider mb-1 opacity-75">Story</strong>
+                      <p>{leader.story}</p>
+                    </div>
+                    <div>
+                      <strong className="block text-zinc-900 uppercase text-xs tracking-wider mb-1 opacity-75">Vision</strong>
+                      <p>{leader.vision}</p>
+                    </div>
+                    <div>
+                      <strong className="block text-zinc-900 uppercase text-xs tracking-wider mb-1 opacity-75">Experience</strong>
+                      <p>{leader.experience}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 text-center max-w-2xl mx-auto">
+          <p className="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4">Join the mission</p>
+          <a
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-white text-sm font-bold uppercase tracking-wider transition-all shadow-lg"
+            style={{ backgroundColor: '#166e14' }}
+            href="/careers"
+            onClick={(e) => onNavigate(e, '/careers')}
+          >
+            View Open Roles
+          </a>
         </div>
       </div>
     </div>
@@ -335,6 +495,9 @@ function ProductDetailPage({ slug, onNavigate }) {
 export default function SubPages({ pathname, search, onNavigate }) {
   if (pathname === '/company-overview') {
     return <CompanyOverviewPage onNavigate={onNavigate} />
+  }
+  if (pathname === '/leadership-team') {
+    return <LeadershipTeamPage onNavigate={onNavigate} />
   }
   if (pathname === '/products') {
     return <ProductsCatalogPage search={search} onNavigate={onNavigate} />
