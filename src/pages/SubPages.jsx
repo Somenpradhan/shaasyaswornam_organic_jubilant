@@ -362,12 +362,6 @@ function LeadershipTeamPage({ onNavigate }) {
           <p className="mt-8 text-base sm:text-lg text-zinc-600 font-medium leading-relaxed max-w-3xl mx-auto">
             Directing high-altitude precision agriculture, automated hydroponic polyhouses, and ethical contract farming across Odisha’s highland valleys.
           </p>
-          <div className="mt-10 flex flex-col items-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Scroll to explore</span>
-            <span className="w-6 h-6 rounded-full border border-zinc-300 flex items-center justify-center" aria-hidden="true">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            </span>
-          </div>
         </div>
 
         <section aria-labelledby="team-members-heading" className="pt-4">
