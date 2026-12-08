@@ -17,6 +17,23 @@ const ecosystem = [['Agro Farming', 'Large-scale open-field contract farming & p
 const contacts = [['Contact Form', 'Send an inquiry or sample request.', '/contact'], ['Certifications & Compliance', 'FSSAI, organic, and HPLC lab-test standards.', '/sustainability'], ['Partnerships', 'B2B sourcing and distribution partners.', '/partnerships'], ['Careers', 'Join our agritech and farm operations team.', '/careers']]
 const navItems = [['About Us', 'about', '/about'], ['Products', 'crop', '/products'], ['Our Story', null, '/our-story'], ['Our Ecosystem', 'ecosystem', '/ecosystem'], ['Careers', null, '/careers'], ['Contact Us', 'contact', '/contact']]
 
+const pillLinks = [
+  ['Home', '/'],
+  ['Our Story', '/our-story'],
+  ['About Us', '/about'],
+]
+
+const pillPages = [
+  ['Our Story', '/our-story'],
+  ['Products', '/products'],
+  ['Gallery', '/gallery'],
+  ['Services', '/services'],
+  ['Expert Farmers', '/farmer-network'],
+  ['Latest News & Blog', '/blog'],
+  ['Careers', '/careers'],
+  ['Contact Us', '/contact'],
+]
+
 function Svg({ type, size = 18 }) {
   const paths = { down: <path d="m6 9 6 6 6-6" />, right: <path d="m9 5 7 7-7 7" />, arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>, moon: <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />, cart: <><circle cx="9" cy="20" r="1" /><circle cx="19" cy="20" r="1" /><path d="M2 3h2l2.4 11a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 7H5" /></>, menu: <path d="M4 6h16M4 12h16M4 18h16" />, close: <path d="M6 6l12 12M18 6 6 18" /> }
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type]}</svg>
@@ -150,24 +167,31 @@ function MegaMenu({ menu, selected, setSelected, onNavigate }) {
   return null
 }
 
-export default function Navbar({ onNavigate }) {
+export default function Navbar({ currentPath = '/', onNavigate }) {
   const [open, setOpen] = useState(null)
+  const [pagesOpen, setPagesOpen] = useState(false)
   const [mobile, setMobile] = useState(false)
   const [selected, setSelected] = useState('exotic-solution')
   const [dark, setDark] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [scrolled, setScrolled] = useState(() => (typeof window !== 'undefined' ? window.scrollY > 40 : false))
   const ref = useRef(null)
 
   const handleLink = (event, path) => {
     setOpen(null)
+    setPagesOpen(false)
     setMobile(false)
     if (onNavigate) onNavigate(event, path)
   }
 
   useEffect(() => {
-    const scroll = () => setScrolled(window.scrollY > 20)
-    const key = (event) => { if (event.key === 'Escape') { setOpen(null); setMobile(false) } }
-    const outside = (event) => { if (!ref.current?.contains(event.target)) { setOpen(null); setMobile(false) } }
+    const scroll = () => {
+      const isScrolled = window.scrollY > 40
+      setScrolled(isScrolled)
+      if (!isScrolled) setOpen(null)
+    }
+    const key = (event) => { if (event.key === 'Escape') { setOpen(null); setPagesOpen(false); setMobile(false) } }
+    const outside = (event) => { if (!ref.current?.contains(event.target)) { setOpen(null); setPagesOpen(false); setMobile(false) } }
+    scroll()
     window.addEventListener('scroll', scroll, { passive: true })
     document.addEventListener('keydown', key)
     document.addEventListener('pointerdown', outside)
@@ -184,49 +208,170 @@ export default function Navbar({ onNavigate }) {
   }, [dark])
 
   return (
-    <header className={`tfnav-header ${scrolled ? 'scrolled' : ''}`} ref={ref} onMouseLeave={() => setOpen(null)}>
-      <div className="tfnav-bar">
-        <a className="tfnav-logo" href="/" aria-label="Shaasya Swornam home" onClick={(e) => handleLink(e, '/')}>
-          <img src="/logo.png" alt="Shaasya Swornam" />
-        </a>
-        <nav className="tfnav-desktop" aria-label="Primary navigation">
-          {navItems.map(([name, key, path]) => (
-            <div className={`tfnav-navitem ${open === key && key ? 'active' : ''}`} key={name} onMouseEnter={() => setOpen(key)}>
-              {key ? (
-                <button type="button" aria-expanded={open === key} aria-controls="tfnav-mega-menu" onClick={() => handleLink({ preventDefault() {} }, path)}>
-                  {name}<Svg type="down" size={14} />
-                </button>
-              ) : (
-                <a href={path} onClick={(e) => handleLink(e, path)}>{name}</a>
-              )}
-              {open === key && key && <span className="tfnav-pointer" />}
+    <div ref={ref}>
+      {/* Floating Pill Navbar shown at the top of every page (scrollY <= 40) */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 w-full flex flex-col items-center transition-all duration-500 pointer-events-none font-inter pt-4 sm:pt-6 px-3 sm:px-4 ${
+          scrolled ? 'opacity-0 -translate-y-4 pointer-events-none' : 'opacity-100 translate-y-0'
+        }`}
+        aria-hidden={scrolled}
+      >
+        <div
+          className={`relative flex items-center justify-between transition-all duration-500 bg-white border border-neutral-200 rounded-full shadow-sm pl-4 pr-2 py-2 w-full max-w-[760px] ${
+            scrolled ? 'pointer-events-none' : 'pointer-events-auto'
+          }`}
+        >
+          <a
+            className="flex items-center shrink-0 cursor-pointer group relative"
+            href="/"
+            aria-label="Shaasya Swornam home"
+            onClick={(e) => handleLink(e, '/')}
+          >
+            <img
+              alt="Shaasya Swornam Logo"
+              src="/logo.png"
+              className="h-11 w-11 rounded-full object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+          </a>
+
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 h-full transition-all duration-300" aria-label="Primary pill navigation">
+            {pillLinks.map(([label, path]) => {
+              const isActive = currentPath === path
+              return (
+                <a
+                  key={label}
+                  href={path}
+                  onClick={(e) => handleLink(e, path)}
+                  className="text-[14px] font-medium text-neutral-700 hover:text-[#ef4d23] flex items-center gap-1 cursor-pointer py-1 transition-colors"
+                >
+                  {label}
+                  {isActive && <span className="bg-black rounded-full inline-block ml-0.5" style={{ width: '4px', height: '4px' }} />}
+                </a>
+              )
+            })}
+
+            <div
+              className="relative group flex items-center h-full"
+              onMouseEnter={() => setPagesOpen(true)}
+              onMouseLeave={() => setPagesOpen(false)}
+            >
+              <button
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={pagesOpen}
+                aria-label="Pages menu"
+                onClick={() => setPagesOpen((v) => !v)}
+                className="text-[14px] font-medium text-[#ef4d23] hover:text-[#d63f19] flex items-center gap-1 cursor-pointer py-1"
+              >
+                Pages
+                <Svg type="down" size={14} />
+              </button>
+              <div
+                className={`absolute top-[80%] left-1/2 -translate-x-1/2 mt-2 w-44 bg-white border border-neutral-200 rounded-2xl shadow-xl py-2 z-50 ${
+                  pagesOpen ? 'block' : 'hidden group-hover:block'
+                }`}
+              >
+                {pillPages.map(([label, path]) => (
+                  <a
+                    key={label}
+                    href={path}
+                    onClick={(e) => handleLink(e, path)}
+                    className="block px-4 py-2 text-xs font-semibold text-neutral-700 hover:bg-neutral-50 hover:text-[#ef4d23] transition-colors"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
             </div>
-          ))}
-        </nav>
-        <div className="tfnav-actions">
-          <a className="tfnav-icon-button tfnav-store" href="/store" onClick={(e) => handleLink(e, '/store')} aria-label="Store">
-            <Svg type="cart" size={23} />
-          </a>
-          <button className="tfnav-icon-button tfnav-theme" type="button" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} aria-pressed={dark} onClick={() => setDark(!dark)}>
-            <Svg type="moon" size={22} />
-          </button>
-          <a className="tfnav-contact-button" href="/contact" onClick={(e) => handleLink(e, '/contact')}>
-            <span>Contact us</span><span className="tfnav-contact-arrow"><Svg type="right" size={16} /></span>
-          </a>
-          <button className="tfnav-mobile-trigger" type="button" aria-label={mobile ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobile} aria-controls="tfnav-mobile-menu" onClick={() => { setMobile(!mobile); setOpen(null) }}>
-            <Svg type={mobile ? 'close' : 'menu'} size={24} />
-          </button>
-        </div>
-      </div>
+          </nav>
 
-      {open && (
-        <div className="tfnav-mega" id="tfnav-mega-menu">
-          <MegaMenu menu={open} selected={selected} setSelected={setSelected} onNavigate={handleLink} />
-        </div>
-      )}
+          <div className="flex items-center gap-2 sm:gap-3.5">
+            <a
+              className="group relative inline-flex items-center gap-2 text-white rounded-full transition-all cursor-pointer overflow-hidden whitespace-nowrap bg-brand-green-pill hover:bg-brand-green-pill-hover pl-4 pr-1.5 py-1.5 sm:pl-5 sm:pr-2 sm:py-2 text-xs font-semibold shadow-sm"
+              href="/contact"
+              onClick={(e) => handleLink(e, '/contact')}
+            >
+              <span className="hidden sm:inline">Contact us</span>
+              <span className="inline sm:hidden">Contact</span>
+              <div className="h-5 w-5 sm:h-6 sm:w-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                <Svg type="right" size={15} />
+              </div>
+            </a>
 
+            <button
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobile}
+              aria-controls="tfnav-mobile-menu"
+              onClick={() => { setMobile(!mobile); setOpen(null) }}
+              className="lg:hidden p-3 text-neutral-700 hover:text-[#ef4d23] transition-colors cursor-pointer rounded-full hover:bg-neutral-50"
+            >
+              <Svg type={mobile ? 'close' : 'menu'} size={22} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Full-Width Mega-Menu Navbar shown as soon as user scrolls down (scrollY > 40) */}
+      <header
+        className={`tfnav-header scrolled ${
+          scrolled ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        style={{
+          transform: scrolled ? 'translateY(0)' : 'translateY(-100%)',
+          transition: 'transform 0.35s ease, opacity 0.35s ease, box-shadow 0.2s ease',
+        }}
+        aria-hidden={!scrolled}
+        onMouseLeave={() => setOpen(null)}
+      >
+        <div className="tfnav-bar">
+          <a className="tfnav-logo" href="/" aria-label="Shaasya Swornam home" onClick={(e) => handleLink(e, '/')}>
+            <img src="/logo.png" alt="Shaasya Swornam" />
+          </a>
+          <nav className="tfnav-desktop" aria-label="Primary navigation">
+            {navItems.map(([name, key, path]) => (
+              <div className={`tfnav-navitem ${open === key && key ? 'active' : ''}`} key={name} onMouseEnter={() => setOpen(key)}>
+                {key ? (
+                  <button type="button" aria-expanded={open === key} aria-controls="tfnav-mega-menu" onClick={() => handleLink({ preventDefault() {} }, path)}>
+                    {name}<Svg type="down" size={14} />
+                  </button>
+                ) : (
+                  <a href={path} onClick={(e) => handleLink(e, path)}>{name}</a>
+                )}
+                {open === key && key && <span className="tfnav-pointer" />}
+              </div>
+            ))}
+          </nav>
+          <div className="tfnav-actions">
+            <a className="tfnav-icon-button tfnav-store" href="/store" onClick={(e) => handleLink(e, '/store')} aria-label="Store">
+              <Svg type="cart" size={23} />
+            </a>
+            <button className="tfnav-icon-button tfnav-theme" type="button" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} aria-pressed={dark} onClick={() => setDark(!dark)}>
+              <Svg type="moon" size={22} />
+            </button>
+            <a className="tfnav-contact-button" href="/contact" onClick={(e) => handleLink(e, '/contact')}>
+              <span>Contact us</span><span className="tfnav-contact-arrow"><Svg type="right" size={16} /></span>
+            </a>
+            <button className="tfnav-mobile-trigger" type="button" aria-label={mobile ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobile} aria-controls="tfnav-mobile-menu" onClick={() => { setMobile(!mobile); setOpen(null) }}>
+              <Svg type={mobile ? 'close' : 'menu'} size={24} />
+            </button>
+          </div>
+        </div>
+
+        {open && scrolled && (
+          <div className="tfnav-mega" id="tfnav-mega-menu">
+            <MegaMenu menu={open} selected={selected} setSelected={setSelected} onNavigate={handleLink} />
+          </div>
+        )}
+      </header>
+
+      {/* Mobile Drawer shared by both states */}
       {mobile && (
-        <div className="tfnav-mobile-menu" id="tfnav-mobile-menu">
+        <div
+          className="tfnav-mobile-menu fixed left-3 right-3"
+          style={{ top: '84px', zIndex: 110 }}
+          id="tfnav-mobile-menu"
+        >
           <a href="/" onClick={(e) => handleLink(e, '/')}>Home</a>
           {navItems.map(([name, key, path]) => (
             <div key={name}>
@@ -257,6 +402,6 @@ export default function Navbar({ onNavigate }) {
           ))}
         </div>
       )}
-    </header>
+    </div>
   )
 }

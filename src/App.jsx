@@ -69,7 +69,7 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen flex flex-col">
-      <Navbar onNavigate={navigate} />
+      <Navbar currentPath={route.pathname} onNavigate={navigate} />
       <main className="flex-1 flex flex-col">
         {isHome ? (
           <div className="contents">
