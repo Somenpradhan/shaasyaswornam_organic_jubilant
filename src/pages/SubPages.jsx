@@ -313,46 +313,8 @@ function LeadershipTeamPage({ onNavigate }) {
       className="relative min-h-screen pb-14 bg-gradient-to-b from-zinc-50 via-white to-zinc-50 overflow-x-clip"
       style={{ paddingTop: 'clamp(112px, 8vw, 138px)' }}
     >
-      {/* Subtle botanical SVG line-art background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-[1] opacity-[0.06] select-none">
-        <svg className="absolute top-10 left-[-10%] w-[50%] max-w-[600px] h-auto text-zinc-900" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M50 250 C120 220, 200 320, 300 240 C380 180, 420 300, 480 270" stroke="currentColor" strokeWidth="1" strokeDasharray="5 5" />
-          <path d="M30 200 C100 170, 180 270, 280 190 C360 130, 400 250, 460 220" stroke="currentColor" strokeWidth="1" />
-          <path d="M70 300 C140 270, 220 370, 320 290 C400 230, 440 350, 500 320" stroke="currentColor" strokeWidth="1" />
-          <path d="M10 150 C80 120, 160 220, 260 140 C340 80, 380 200, 440 170" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
-        </svg>
-        <svg className="absolute top-[40%] right-[-5%] w-[35%] max-w-[400px] h-auto text-zinc-900 animate-float" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M80 60 C50 60, 40 90, 50 120 C60 150, 90 160, 120 150 C150 140, 160 110, 150 80 C140 50, 110 60, 80 60 Z" stroke="currentColor" strokeWidth="1.2" />
-          <path d="M50 100 C30 90, 20 110, 15 130 C10 140, 25 150, 40 135" stroke="currentColor" strokeWidth="1" />
-          <path d="M140 90 C160 80, 180 95, 190 115 C195 125, 185 135, 160 120" stroke="currentColor" strokeWidth="1" />
-          <path d="M100 150 C110 170, 125 185, 140 190 C150 192, 155 180, 130 165" stroke="currentColor" strokeWidth="1" />
-        </svg>
-        <svg className="absolute bottom-[20%] left-[-2%] w-[30%] max-w-[350px] h-auto text-zinc-900 animate-float-delayed" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ transform: 'rotate(25deg)' }}>
-          <path d="M100 270 C100 200, 100 100, 100 30" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M100 30 C50 60, 20 110, 30 180 C40 230, 80 260, 100 270" stroke="currentColor" strokeWidth="1.2" />
-          <path d="M100 30 C150 60, 180 110, 170 180 C160 230, 120 260, 100 270" stroke="currentColor" strokeWidth="1.2" />
-        </svg>
-        <svg className="absolute bottom-5 right-[5%] w-[40%] max-w-[500px] h-auto text-zinc-900" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="150" cy="150" r="140" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 6" />
-          <circle cx="150" cy="150" r="100" stroke="currentColor" strokeWidth="0.8" />
-          <circle cx="150" cy="150" r="60" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 4" />
-          <circle cx="150" cy="150" r="30" stroke="currentColor" strokeWidth="0.8" />
-        </svg>
-      </div>
-
-      {/* Ambient blurred glows */}
-      <div className="absolute inset-0 pointer-events-none opacity-30 overflow-hidden z-[0]">
-        <div className="absolute top-1/6 right-1/4 w-96 h-96 bg-emerald-500/15 rounded-full blur-[120px] animate-float" />
-        <div className="absolute bottom-1/4 left-1/5 w-[450px] h-[450px] bg-amber-500/15 rounded-full blur-[140px] animate-float-delayed" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-600/10 rounded-full blur-[160px] animate-pulse-slow" />
-      </div>
-
       <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
         <div className="text-center mb-16 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black tracking-widest uppercase bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 shadow-sm mb-6">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-            Corporate Governance &amp; Structure
-          </div>
           <h1 className="text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-[0.95]">
             <span className="block text-zinc-900">Leadership</span>
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-amber-500">
