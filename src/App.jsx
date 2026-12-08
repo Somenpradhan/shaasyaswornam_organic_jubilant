@@ -158,7 +158,7 @@ export default function App() {
           <style>{`
             @keyframes footer-wave-float {
               from { transform: translateY(0); }
-              to { transform: translateY(-5px); }
+              to { transform: translateY(-2px); }
             }
             @media (prefers-reduced-motion: reduce) {
               .footer-water-wave { animation: none !important; }
