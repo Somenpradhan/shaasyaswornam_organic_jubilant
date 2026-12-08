@@ -61,6 +61,86 @@ function PageHero({ eyebrow, title, subtitle, ctaLabel = 'Request a Sample', cta
   )
 }
 
+function MissionVisionPage() {
+  const principles = [
+    {
+      title: 'Our Mission',
+      icon: 'target',
+      text: 'To revolutionize farming practices by integrating state-of-the-art soil-less hydroponic systems, ensuring high nutrient value and resource protection.',
+    },
+    {
+      title: 'Our Vision',
+      icon: 'eye',
+      text: 'To build a carbon-neutral agritech future where fresh, pesticide-free vegetables and fruits are accessible in every city year-round.',
+    },
+  ]
+
+  return (
+    <main
+      className="mission-vision-page min-h-screen px-4 sm:px-6 pb-16"
+      style={{
+        paddingTop: 'clamp(112px, 9vw, 150px)',
+        background: 'linear-gradient(180deg, #f4f6f4 0%, #f8faf8 100%)',
+      }}
+    >
+      <section className="mx-auto max-w-5xl text-center">
+        <h1
+          className="text-[clamp(2.25rem,5vw,4.25rem)] font-black uppercase leading-none tracking-[-0.055em]"
+          style={{ color: '#111827', fontFamily: 'Kanit, sans-serif' }}
+        >
+          <span style={{ color: '#111827' }}>Mission</span>
+          <span style={{ color: '#111827' }}> &amp; </span>
+          <span style={{ color: '#78a96e' }}>Vision</span>
+        </h1>
+        <p className="mt-5 text-base sm:text-lg font-medium text-slate-500">
+          Discover our core purpose, corporate values, and global food secure objectives.
+        </p>
+        <div className="mt-10 h-px w-full bg-slate-300/70" />
+      </section>
+
+      <section className="mx-auto mt-8 max-w-[965px] space-y-7">
+        {principles.map((principle) => (
+          <article
+            key={principle.title}
+            className="mission-vision-card flex flex-col items-center gap-7 rounded-[42px] border border-slate-200 bg-white px-7 py-9 text-center sm:flex-row sm:px-10 sm:py-10 sm:text-left"
+            style={{ boxShadow: '0 28px 38px rgba(15, 23, 42, 0.12), 0 8px 15px rgba(15, 23, 42, 0.08)' }}
+          >
+            <div
+              className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl"
+              style={{ background: 'linear-gradient(135deg, #f3f7f2 0%, #dfeadc 100%)' }}
+              aria-hidden="true"
+            >
+              {principle.icon === 'target' ? (
+                <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
+                  <circle cx="27" cy="27" r="18" stroke="#43b05c" strokeWidth="4" />
+                  <circle cx="27" cy="27" r="10" stroke="#43b05c" strokeWidth="4" />
+                  <circle cx="27" cy="27" r="3" fill="#43b05c" />
+                </svg>
+              ) : (
+                <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
+                  <path d="M7 27s7.5-12 20-12 20 12 20 12-7.5 12-20 12S7 27 7 27Z" stroke="#43b05c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="27" cy="27" r="5" stroke="#43b05c" strokeWidth="4" />
+                </svg>
+              )}
+            </div>
+            <div className="text-left">
+              <h2
+                className="text-2xl sm:text-3xl font-black uppercase tracking-tight"
+                style={{ color: '#111827', fontFamily: 'Kanit, sans-serif', textShadow: '1px 1px 0 #111827' }}
+              >
+                {principle.title}
+              </h2>
+              <p className="mt-5 text-base sm:text-lg font-bold leading-relaxed text-slate-800">
+                {principle.text}
+              </p>
+            </div>
+          </article>
+        ))}
+      </section>
+    </main>
+  )
+}
+
 function QualityBanner() {
   const cards = [
     ['FSSAI Compliant', 'Food safety aligned processing standards'],
@@ -201,30 +281,30 @@ function CompanyOverviewPage({ onNavigate }) {
 function LeadershipTeamPage({ onNavigate }) {
   const leaders = [
     {
-      name: 'Swadhin Nayak',
-      role: 'Founder & CEO',
-      image: 'https://www.tfarms.in/assets/images/team/Swadhin.webp',
+      name: 'Biswajit Matia',
+      role: 'Director',
+      image: '/biswajit-matia.png',
       quote:
-        '"Pioneering automated agribusiness operations and soil-less greenhouse infrastructure globally since its founding in 2019."',
+        '"Building disciplined operations and sustainable growth across the organisation."',
       story:
-        'Swadhin founded Shaasya Swornam after witnessing the gap between Odisha’s tribal farm potential and global buyers. He began by uniting smallholder growers around fair contracts and traceable processing.',
+        'Biswajit Matia provides strategic direction for the team, bringing operational focus and a strong commitment to building reliable agribusiness partnerships.',
       vision:
-        "To make Shaasya Swornam the world's most trusted source of ethically produced high-curcumin turmeric and phyto-extracts, powered by tribal farming communities.",
+        'To strengthen sustainable agriculture through accountable leadership and measurable execution.',
       experience:
-        '5+ years across agribusiness strategy, protected greenhouse engineering, and export supply-chain operations in India and Southeast Asia.',
+        'Business operations, organisational leadership and agriculture-focused project delivery.',
     },
     {
-      name: 'Goutam Patro',
-      role: 'Co-Founder',
-      image: 'https://www.tfarms.in/assets/images/team/Goutam.webp',
+      name: 'Soumya Ranjan Choudhury',
+      role: 'Director',
+      image: '/soumya-ranjan-choudhury.png',
       quote:
-        '"Directing structural greenhouse development and high-efficiency polyhouse engineering designs."',
+        '"Turning farmer-first strategies into resilient and scalable agricultural systems."',
       story:
-        'Goutam joined to translate farm-level vision into engineered, climate-resilient infrastructure. He oversees every structural decision from soil-less polyhouses to solar dryers.',
+        'Soumya Ranjan Choudhury leads with a clear focus on responsible growth, community partnerships and the long-term future of sustainable farming.',
       vision:
-        'To design farm infrastructure that reduces resource waste, extends growing seasons, and protects crop purity from seed to pack.',
+        'To create transparent farm-to-market systems that deliver value for producers and buyers.',
       experience:
-        'Deep background in civil and agricultural structural design, with hands-on execution of controlled-environment greenhouses across Odisha.',
+        'Strategic planning, stakeholder coordination and agricultural value-chain development.',
     },
   ]
 
@@ -268,52 +348,28 @@ function LeadershipTeamPage({ onNavigate }) {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-8 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black tracking-widest uppercase bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 shadow-sm mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-              <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
-              <path d="M20 2v4" />
-              <path d="M22 4h-4" />
-              <circle cx="4" cy="20" r="2" />
-            </svg>
-            Corporate Governance &amp; Structure
-          </div>
-
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-zinc-900 leading-[0.95]">
-            Leadership{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-amber-500">
-              Architecture
-            </span>
+        <div className="text-center mb-12 max-w-4xl mx-auto">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-zinc-900 leading-tight">
+            Team Members
           </h1>
-
-          <p className="mt-6 text-sm sm:text-base text-zinc-700 font-medium leading-relaxed max-w-2xl mx-auto">
-            Directing high-altitude precision agriculture, automated hydroponic polyhouses, and ethical contract farming across Odisha’s highland valleys.
-          </p>
-        </div>
-
-        <div className="flex flex-col items-center mb-8">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-3">Scroll to explore</span>
-          <div className="w-5 h-5 rounded-full border border-zinc-300 flex items-center justify-center">
-            <div className="w-1 h-1 bg-primary rounded-full" />
-          </div>
         </div>
 
         <div className="w-full max-w-6xl mx-auto px-4 md:px-8 pb-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
             {leaders.map((leader) => (
               <div key={leader.name} className="h-full">
-                <div className="relative group overflow-hidden rounded-3xl bg-white/85 backdrop-blur-xl border border-zinc-200 shadow-xl p-6 sm:p-8 flex flex-col h-full">
-                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6">
-                    <div className="relative w-32 h-32 sm:w-40 sm:h-40 shrink-0 rounded-2xl overflow-hidden border-4 border-emerald-50 shadow-inner bg-zinc-100">
+                <div className="relative group overflow-hidden rounded-3xl bg-white/95 border border-zinc-200 shadow-xl p-6 sm:p-8 flex flex-col h-full">
+                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-8">
+                    <div className="relative w-48 h-48 shrink-0 rounded-2xl overflow-hidden border-4 border-emerald-50 shadow-inner bg-zinc-100">
                       <img
                         alt={leader.name}
                         className="object-cover transition-transform duration-700 group-hover:scale-105 w-full h-full"
                         src={leader.image}
                       />
                     </div>
-                    <div className="text-center sm:text-left pt-2">
-                      <h3 className="text-2xl sm:text-3xl font-black text-zinc-900 mb-2">{leader.name}</h3>
-                      <div className="inline-flex items-center px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 text-sm font-bold tracking-wide uppercase">
+                    <div className="text-center sm:text-left pt-2 sm:pt-5">
+                      <h3 className="text-2xl sm:text-3xl font-black mb-4" style={{ color: '#49b932' }}>{leader.name}</h3>
+                      <div className="inline-flex items-center px-4 py-2 rounded-full bg-emerald-100/70 text-slate-700 text-sm font-bold tracking-wide uppercase">
                         {leader.role}
                       </div>
                     </div>
@@ -493,6 +549,9 @@ function ProductDetailPage({ slug, onNavigate }) {
 }
 
 export default function SubPages({ pathname, search, onNavigate }) {
+  if (pathname === '/mission-vision') {
+    return <MissionVisionPage />
+  }
   if (pathname === '/company-overview') {
     return <CompanyOverviewPage onNavigate={onNavigate} />
   }
