@@ -5,30 +5,52 @@ import ContactSection from '../ContactSection.jsx'
 
 function PageHero({ eyebrow, title, subtitle, ctaLabel = 'Request a Sample', ctaHref = '/contact', onNavigate }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#062214] via-[#0b3821] to-[#081f13] text-white pt-32 pb-20 px-6">
+    <section
+      className="relative overflow-hidden text-white px-6"
+      style={{
+        background: 'linear-gradient(135deg, #041d10 0%, #08341d 55%, #051c10 100%)',
+        paddingTop: 'clamp(124px, 8.5vw, 150px)',
+        paddingBottom: '72px',
+      }}
+    >
       <div className="mx-auto max-w-7xl relative z-10">
-        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-emerald-300 text-[11px] font-black uppercase tracking-[0.2em] mb-5">
-          <span className="w-2 h-2 rounded-full bg-[#D4A017]" />
+        <span
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-[0.2em] mb-5"
+          style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.12)',
+            border: '1px solid rgba(255, 255, 255, 0.22)',
+            color: '#a7f3d0',
+          }}
+        >
+          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#D4A017' }} />
           {eyebrow}
         </span>
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight max-w-4xl leading-tight mb-5" style={{ fontFamily: 'var(--font-kanit), sans-serif' }}>
+        <h1
+          className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight max-w-4xl leading-tight mb-5 text-white"
+          style={{ fontFamily: 'var(--font-kanit), sans-serif' }}
+        >
           {title}
         </h1>
-        <p className="text-zinc-300 text-base sm:text-lg max-w-2xl leading-relaxed font-medium mb-8">
+        <p className="text-base sm:text-lg max-w-2xl leading-relaxed font-medium mb-8" style={{ color: '#d4e2d8' }}>
           {subtitle}
         </p>
         <div className="flex flex-wrap gap-4">
           <a
             href={ctaHref}
             onClick={(e) => onNavigate(e, ctaHref)}
-            className="inline-flex items-center gap-2 bg-[#1d7f1b] hover:bg-[#125a28] text-white rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-wider transition-all shadow-lg"
+            className="inline-flex items-center gap-2 text-white rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-wider transition-all shadow-lg"
+            style={{ backgroundColor: '#1d7f1b' }}
           >
             {ctaLabel}
           </a>
           <a
             href="/"
             onClick={(e) => onNavigate(e, '/')}
-            className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-wider transition-all"
+            className="inline-flex items-center gap-2 text-white rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-wider transition-all"
+            style={{
+              backgroundColor: 'rgba(255, 255, 255, 0.14)',
+              border: '1px solid rgba(255, 255, 255, 0.28)',
+            }}
           >
             Back to Home
           </a>
@@ -55,7 +77,7 @@ function QualityBanner() {
           <h2 className="text-3xl md:text-4xl font-black text-zinc-900 tracking-tight">
             Trusted by Export Buyers Worldwide
           </h2>
-          <p className="text-zinc-600 mt-3 font-medium max-w-2xl mx-auto">
+          <p className="text-zinc-700 mt-3 font-medium max-w-2xl mx-auto">
             Quality checks aligned with food safety standards, with farm-to-gate traceability for every batch.
           </p>
         </div>
@@ -66,12 +88,107 @@ function QualityBanner() {
                 ✓
               </div>
               <h3 className="text-sm font-bold text-zinc-900 mb-1">{title}</h3>
-              <p className="text-xs text-zinc-500 font-medium">{desc}</p>
+              <p className="text-xs text-zinc-600 font-medium">{desc}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
+  )
+}
+
+function CompanyOverviewPage({ onNavigate }) {
+  const milestones = [
+    [
+      '2019 Sowing',
+      'Founded with the mission to optimize farm outputs in regional zones, starting with Turmeric crop trials.',
+      <path key="m" d="M12 13v8M12 3v3M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" />,
+    ],
+    [
+      'CEA Expansion',
+      'Constructed our first 15-acre precision hydroponic greenhouse, producing pesticide-free exotic vegetables.',
+      <><path key="f1" d="M12 16h.01M16 16h.01M8 16h.01" /><path key="f2" d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" /></>,
+    ],
+    [
+      'Farmer Network',
+      'Sourced and scaled a community of 1,200+ partner growers across open farming contract programs.',
+      <><path key="s1" d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /><path key="s2" d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /><path key="s3" d="M5 21h14" /></>,
+    ],
+    [
+      'Compound Refining',
+      'Launched B2B industrial extraction labs producing standardized Curcumin and active phyto-compounds.',
+      <><path key="l1" d="M10 18v-7M14 18v-7M18 18v-7M6 18v-7M3 22h18" /><path key="l2" d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z" /></>,
+    ],
+  ]
+
+  return (
+    <div className="relative min-h-screen bg-background pb-14" style={{ paddingTop: 'clamp(112px, 8vw, 138px)' }}>
+      <div className="mx-auto max-w-4xl px-6 relative z-10">
+        <div className="text-center mb-10">
+          <span className="sub-title">Corporate Structure</span>
+          <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-zinc-900 mt-2">
+            Company <span className="hero-heading">Overview</span>
+          </h1>
+          <p className="mt-4 text-sm md:text-base text-zinc-700 font-medium max-w-xl mx-auto">
+            Our history, vision, and operational scale. Leading the transition to tech-integrated climate-smart cultivation.
+          </p>
+        </div>
+
+        <div className="bg-white border border-zinc-200/80 rounded-[3rem] p-8 sm:p-10 shadow-xl space-y-8">
+          <div className="space-y-4">
+            <h2 className="text-2xl md:text-3xl font-black text-zinc-900 leading-tight uppercase">
+              An Integrated Agribusiness Leader
+            </h2>
+            <p className="text-sm text-zinc-700 leading-relaxed font-medium">
+              Shaasya Swornam represents a diversified agritech enterprise, structuring operations under specialized divisions that span agricultural R&amp;D, closed-loop hydroponics, spice processing, and standardized compound extraction.
+            </p>
+            <p className="text-sm text-zinc-700 leading-relaxed font-medium">
+              By controlling every node of the value chain from seed selection to active compound solvent extraction (such as standardized Curcumin and Oleoresin), we ensure complete transparency, superior quality standards, and certified ethical practices across all domestic and export channels.
+            </p>
+          </div>
+
+          <div className="space-y-6 pt-8 border-t border-zinc-200">
+            <h3 className="text-lg font-black uppercase tracking-tight text-zinc-950">
+              Our Journey &amp; Milestones
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {milestones.map(([title, body, icon]) => (
+                <div key={title} className="p-6 rounded-2xl border border-zinc-200 bg-zinc-50 hover:border-primary/30 transition-all flex gap-4">
+                  <div className="h-10 w-10 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+                      {icon}
+                    </svg>
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className="text-sm font-bold text-zinc-900">{title}</h4>
+                    <p className="text-xs text-zinc-700 leading-relaxed font-medium">{body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="p-8 rounded-[2rem] bg-gradient-to-br from-primary/10 to-emerald-500/10 border border-primary/20 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="space-y-1">
+              <h4 className="text-base font-bold text-zinc-950">Interested in Partnering?</h4>
+              <p className="text-xs text-zinc-700 font-medium">Explore wholesale distribution options or join our contract network.</p>
+            </div>
+            <a
+              href="/contact"
+              onClick={(e) => onNavigate(e, '/contact')}
+              className="h-12 px-6 rounded-full text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shrink-0 shadow-md"
+              style={{ backgroundColor: '#1d7f1b' }}
+            >
+              Get in Touch
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -110,7 +227,7 @@ function ProductsCatalogPage({ search, onNavigate }) {
                 className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                   filter === id
                     ? 'bg-[#0F5132] text-white shadow-md'
-                    : 'bg-white text-zinc-700 border border-zinc-200 hover:border-emerald-400'
+                    : 'bg-white text-zinc-800 border border-zinc-200 hover:border-emerald-400'
                 }`}
               >
                 {label}
@@ -124,23 +241,23 @@ function ProductsCatalogPage({ search, onNavigate }) {
                 key={product.slug}
                 href={`/products/${product.slug}`}
                 onClick={(e) => onNavigate(e, `/products/${product.slug}`)}
-                className="group bg-white rounded-3xl border border-zinc-200/70 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col"
+                className="group bg-white rounded-3xl border border-zinc-200 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col"
               >
                 <div className="flex items-center gap-4 mb-5">
                   <div className="w-20 h-20 rounded-2xl bg-zinc-50 border border-zinc-100 overflow-hidden shrink-0">
                     <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase tracking-widest text-[#1d7f1b]">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-emerald-700">
                       {product.categoryLabel}
                     </span>
-                    <h2 className="text-lg font-bold text-zinc-900 leading-snug mt-1 group-hover:text-[#0F5132]">
+                    <h2 className="text-lg font-bold text-zinc-900 leading-snug mt-1 group-hover:text-emerald-800">
                       {product.name}
                     </h2>
                     <p className="text-xs font-semibold text-amber-700 mt-1">{product.spec}</p>
                   </div>
                 </div>
-                <p className="text-sm text-zinc-600 leading-relaxed mb-5 flex-1">{product.desc}</p>
+                <p className="text-sm text-zinc-700 leading-relaxed mb-5 flex-1">{product.desc}</p>
                 <span className="text-xs font-bold text-[#0F5132] uppercase tracking-wider">
                   View Specifications →
                 </span>
@@ -168,7 +285,7 @@ function ProductDetailPage({ slug, onNavigate }) {
       />
       <section className="py-14 px-6 bg-white">
         <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-10 items-center">
-          <div className="rounded-[2.5rem] bg-zinc-50 border border-zinc-200/70 p-8 flex items-center justify-center">
+          <div className="rounded-[2.5rem] bg-zinc-50 border border-zinc-200 p-8 flex items-center justify-center">
             <img src={product.image} alt={product.name} className="w-full max-w-md h-80 object-contain rounded-2xl" />
           </div>
           <div>
@@ -176,11 +293,11 @@ function ProductDetailPage({ slug, onNavigate }) {
               {product.spec}
             </span>
             <h2 className="text-3xl font-black text-zinc-900 mb-4">Technical Specifications</h2>
-            <p className="text-zinc-600 mb-6 leading-relaxed">{product.desc}</p>
+            <p className="text-zinc-700 mb-6 leading-relaxed">{product.desc}</p>
             <ul className="space-y-3 mb-8">
               {product.details.map((detail) => (
-                <li key={detail} className="flex items-start gap-3 text-sm font-semibold text-zinc-800 bg-zinc-50 rounded-2xl p-4 border border-zinc-200/60">
-                  <span className="text-emerald-600 font-black">✓</span>
+                <li key={detail} className="flex items-start gap-3 text-sm font-semibold text-zinc-800 bg-zinc-50 rounded-2xl p-4 border border-zinc-200">
+                  <span className="text-emerald-700 font-black">✓</span>
                   <span>{detail}</span>
                 </li>
               ))}
@@ -196,7 +313,7 @@ function ProductDetailPage({ slug, onNavigate }) {
               <a
                 href="/products"
                 onClick={(e) => onNavigate(e, '/products')}
-                className="bg-zinc-100 hover:bg-zinc-200 text-zinc-800 rounded-full px-8 py-3.5 text-xs font-bold uppercase tracking-wider"
+                className="bg-zinc-100 hover:bg-zinc-200 text-zinc-900 rounded-full px-8 py-3.5 text-xs font-bold uppercase tracking-wider"
               >
                 All Products
               </a>
@@ -210,6 +327,9 @@ function ProductDetailPage({ slug, onNavigate }) {
 }
 
 export default function SubPages({ pathname, search, onNavigate }) {
+  if (pathname === '/company-overview') {
+    return <CompanyOverviewPage onNavigate={onNavigate} />
+  }
   if (pathname === '/products') {
     return <ProductsCatalogPage search={search} onNavigate={onNavigate} />
   }
@@ -231,7 +351,7 @@ export default function SubPages({ pathname, search, onNavigate }) {
         <section className="py-14 px-6 bg-white">
           <div className="mx-auto max-w-7xl grid md:grid-cols-3 gap-6">
             {division.metrics.map((m) => (
-              <div key={m} className="p-8 rounded-3xl bg-zinc-50 border border-zinc-200/70 text-center">
+              <div key={m} className="p-8 rounded-3xl bg-zinc-50 border border-zinc-200 text-center">
                 <p className="text-2xl font-black text-[#0F5132]">{m}</p>
               </div>
             ))}
@@ -259,11 +379,11 @@ export default function SubPages({ pathname, search, onNavigate }) {
                 key={div.slug}
                 href={`/${div.slug}`}
                 onClick={(e) => onNavigate(e, `/${div.slug}`)}
-                className="bg-white rounded-3xl p-7 border border-zinc-200/70 shadow-sm hover:shadow-xl transition-all"
+                className="bg-white rounded-3xl p-7 border border-zinc-200 shadow-sm hover:shadow-xl transition-all"
               >
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#1d7f1b]">{div.tag}</span>
+                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-700">{div.tag}</span>
                 <h2 className="text-xl font-black text-zinc-900 mt-2 mb-3">{div.title}</h2>
-                <p className="text-sm text-zinc-600 leading-relaxed mb-4">{div.summary}</p>
+                <p className="text-sm text-zinc-700 leading-relaxed mb-4">{div.summary}</p>
                 <span className="text-xs font-bold text-[#0F5132]">Explore Division →</span>
               </a>
             ))}
@@ -301,16 +421,6 @@ export default function SubPages({ pathname, search, onNavigate }) {
         ['1 Ton/Day', 'Live Commercial Processing Plant'],
         ['4 Ton/Day', 'Solvent Extraction Expansion'],
         ['600+ Acres', 'Traceable Tribal Farm Network'],
-      ],
-    },
-    '/company-overview': {
-      eyebrow: 'Company Overview',
-      title: 'Vertical Integration From Koraput Soil to Global Formulation',
-      subtitle: 'Combining Shaasya Swornam R&D and global exports with Farmbook FPC industrial spice processing.',
-      cards: [
-        ['₹20+ Crore', 'Existing Annual Revenue'],
-        ['5 Divisions', 'Agro, Extracts, Spices, Hydroponics & Tech'],
-        ['300+ Tons', 'Annual Production Capacity'],
       ],
     },
     '/leadership-team': {
@@ -486,7 +596,7 @@ export default function SubPages({ pathname, search, onNavigate }) {
   }
 
   const meta = pageMeta[pathname] || {
-    eyebrow: 'Shaasyaswornam',
+    eyebrow: 'Shaasya Swornam',
     title: 'Integrated Botanical Ingredients & Smart Agriculture',
     subtitle: 'High-curcumin Koraput turmeric, botanical extracts, and pesticide-free hydroponic produce.',
     cards: [
@@ -502,9 +612,9 @@ export default function SubPages({ pathname, search, onNavigate }) {
       <section className="py-14 px-6 bg-white">
         <div className="mx-auto max-w-7xl grid md:grid-cols-3 gap-6">
           {meta.cards.map(([heading, body]) => (
-            <div key={heading} className="p-8 rounded-3xl bg-zinc-50 border border-zinc-200/70 shadow-sm">
+            <div key={heading} className="p-8 rounded-3xl bg-zinc-50 border border-zinc-200 shadow-sm">
               <h2 className="text-xl font-black text-[#0F5132] mb-2">{heading}</h2>
-              <p className="text-sm text-zinc-600 leading-relaxed">{body}</p>
+              <p className="text-sm text-zinc-700 leading-relaxed">{body}</p>
             </div>
           ))}
         </div>
@@ -515,4 +625,3 @@ export default function SubPages({ pathname, search, onNavigate }) {
     </div>
   )
 }
-
