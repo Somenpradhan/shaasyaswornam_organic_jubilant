@@ -29,7 +29,7 @@ const impactCards = [
 
 export default function ImpactSection() {
   return (
-    <section id="impact-section" className="relative z-10 py-16 px-6 bg-zinc-950 text-white" style={{ paddingTop: '5rem', paddingBottom: '5rem' }}>
+    <section id="impact-section" className="relative z-10 py-16 sm:py-20 px-6 bg-zinc-950 text-white">
       <div className="mx-auto max-w-7xl">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-primary font-bold uppercase tracking-[0.3em] text-[10px] mb-3 block">
@@ -47,11 +47,10 @@ export default function ImpactSection() {
           {impactCards.map((card) => (
             <div
               key={card.number}
-              className={`sticky rounded-[36px] sm:rounded-[40px] bg-gradient-to-br ${card.gradientClass} border border-white/10 p-8 sm:p-12 backdrop-blur-xl shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-8 min-h-[300px] sm:min-h-[320px] transition-transform duration-300`}
+              className={`sticky rounded-[36px] sm:rounded-[40px] bg-zinc-950/90 bg-gradient-to-br ${card.gradientClass} border border-white/10 p-8 sm:p-12 backdrop-blur-xl shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-8 min-h-[300px] sm:min-h-[320px] transition-transform duration-300`}
               style={{
                 top: `${card.top}px`,
                 zIndex: card.zIndex,
-                backgroundColor: 'rgba(8, 16, 11, 0.94)',
               }}
             >
               <div>
@@ -66,7 +65,7 @@ export default function ImpactSection() {
                   ))}
                 </ul>
               </div>
-              <div className="text-white/10 text-6xl md:text-9xl font-black select-none pointer-events-none self-end md:self-center leading-none">
+              <div className="text-white/10 text-7xl sm:text-8xl md:text-9xl font-black select-none pointer-events-none self-end md:self-center leading-none">
                 {card.number}
               </div>
             </div>

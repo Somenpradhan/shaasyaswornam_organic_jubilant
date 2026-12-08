@@ -13,8 +13,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact-section"
-      className="relative z-10 py-14 px-6 border-t border-zinc-200/50 dark:border-zinc-800/50 bg-cover bg-center overflow-hidden"
-      style={{ backgroundImage: "url('https://www.tfarms.in/assets/images/background/cta-bg.webp')" }}
+      className="relative z-10 py-12 px-6 border-t border-zinc-200/50 dark:border-zinc-800/50 bg-[url('https://www.tfarms.in/assets/images/background/cta-bg.webp')] bg-cover bg-center overflow-hidden"
     >
       <div className="absolute inset-0 bg-gradient-to-r from-[#f4f7f4]/98 via-[#f4f7f4]/94 to-[#f4f7f4]/82 dark:from-[#0a120c]/98 dark:via-[#0a120c]/94 dark:to-[#0a120c]/82 pointer-events-none z-0" />
       <div className="absolute top-0 left-0 w-48 h-48 pointer-events-none z-10 select-none transform -translate-y-8 -translate-x-6 rotate-12 opacity-85">
