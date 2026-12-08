@@ -155,9 +155,21 @@ export default function App() {
         style={{ background: 'linear-gradient(180deg, #0b684e 0%, #07583f 100%)' }}
       >
         <div className="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
+          <style>{`
+            @keyframes footer-wave-float {
+              from { transform: translateY(0); }
+              to { transform: translateY(-5px); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .footer-water-wave { animation: none !important; }
+            }
+          `}</style>
           <svg
-            className="absolute inset-x-0 top-0 w-full"
-            style={{ height: 'clamp(68px, 5vw, 100px)' }}
+            className="footer-water-wave absolute inset-x-0 top-0 w-full"
+            style={{
+              height: 'clamp(56px, 4vw, 82px)',
+              animation: 'footer-wave-float 6s ease-in-out infinite alternate',
+            }}
             viewBox="0 0 1440 110"
             preserveAspectRatio="none"
             xmlns="http://www.w3.org/2000/svg"
