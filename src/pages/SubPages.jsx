@@ -326,57 +326,50 @@ function LeadershipTeamPage({ onNavigate }) {
           </p>
         </div>
 
-        <section aria-labelledby="team-members-heading" className="pt-4">
-          <h2
-            id="team-members-heading"
-            className="text-center text-5xl sm:text-6xl font-black tracking-tight text-zinc-900 mb-16"
-          >
-            Team Members
-          </h2>
-
-        <div className="w-full max-w-6xl mx-auto px-4 md:px-8 pb-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
-            {leaders.map((leader) => (
-              <div key={leader.name} className="h-full">
-                <div className="relative group overflow-hidden rounded-3xl bg-white/95 border border-zinc-200 shadow-xl p-6 sm:p-8 flex flex-col h-full">
-                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-8">
-                    <div className="relative w-48 h-48 shrink-0 rounded-2xl overflow-hidden border-4 border-emerald-50 shadow-inner bg-zinc-100">
-                      <img
-                        alt={leader.name}
-                        className="object-cover transition-transform duration-700 group-hover:scale-105 w-full h-full"
-                        src={leader.image}
-                      />
+        <section className="pt-4">
+          <div className="w-full max-w-6xl mx-auto px-4 md:px-8 pb-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
+              {leaders.map((leader) => (
+                <div key={leader.name} className="h-full">
+                  <div className="relative group overflow-hidden rounded-3xl bg-white/95 border border-zinc-200 shadow-xl p-4 sm:p-8 flex flex-col h-full">
+                    <div className="flex items-start gap-4 sm:gap-6 mb-8">
+                      <div className="relative w-20 h-20 sm:w-40 sm:h-40 md:w-48 md:h-48 shrink-0 rounded-2xl overflow-hidden border-4 border-emerald-50 shadow-inner bg-zinc-100">
+                        <img
+                          alt={leader.name}
+                          className="object-cover transition-transform duration-700 group-hover:scale-105 w-full h-full"
+                          src={leader.image}
+                        />
+                      </div>
+                      <div className="min-w-0 pt-1 sm:pt-5">
+                        <h3 className="text-xl sm:text-3xl font-black leading-tight text-zinc-900 mb-3">{leader.name}</h3>
+                        <div className="inline-flex items-center px-3 sm:px-4 py-2 rounded-full bg-emerald-100/70 text-emerald-800 text-xs sm:text-sm font-bold tracking-wide uppercase">
+                          {leader.role}
+                        </div>
+                      </div>
                     </div>
-                    <div className="text-center sm:text-left pt-2 sm:pt-5">
-                      <h3 className="text-2xl sm:text-3xl font-black mb-4" style={{ color: '#49b932' }}>{leader.name}</h3>
-                      <div className="inline-flex items-center px-4 py-2 rounded-full bg-emerald-100/70 text-slate-700 text-sm font-bold tracking-wide uppercase">
-                        {leader.role}
+
+                    <div className="space-y-5 text-sm sm:text-base text-zinc-700 flex-1">
+                      <p className="font-medium text-zinc-900 italic border-l-2 border-emerald-500 pl-4">
+                        {leader.quote}
+                      </p>
+                      <div>
+                        <strong className="block text-zinc-900 uppercase text-xs tracking-wider mb-1 opacity-75">Story</strong>
+                        <p>{leader.story}</p>
+                      </div>
+                      <div>
+                        <strong className="block text-zinc-900 uppercase text-xs tracking-wider mb-1 opacity-75">Vision</strong>
+                        <p>{leader.vision}</p>
+                      </div>
+                      <div>
+                        <strong className="block text-zinc-900 uppercase text-xs tracking-wider mb-1 opacity-75">Experience</strong>
+                        <p>{leader.experience}</p>
                       </div>
                     </div>
                   </div>
-
-                  <div className="space-y-5 text-sm sm:text-base text-zinc-700 flex-1">
-                    <p className="font-medium text-zinc-900 italic border-l-2 border-emerald-500 pl-4">
-                      {leader.quote}
-                    </p>
-                    <div>
-                      <strong className="block text-zinc-900 uppercase text-xs tracking-wider mb-1 opacity-75">Story</strong>
-                      <p>{leader.story}</p>
-                    </div>
-                    <div>
-                      <strong className="block text-zinc-900 uppercase text-xs tracking-wider mb-1 opacity-75">Vision</strong>
-                      <p>{leader.vision}</p>
-                    </div>
-                    <div>
-                      <strong className="block text-zinc-900 uppercase text-xs tracking-wider mb-1 opacity-75">Experience</strong>
-                      <p>{leader.experience}</p>
-                    </div>
-                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
         </section>
 
         <div className="mt-8 text-center max-w-2xl mx-auto">
